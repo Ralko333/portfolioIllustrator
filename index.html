@@ -1489,6 +1489,42 @@ html:has(.viewer[open]) { overflow: hidden; }
   [data-theme="showcase"] .case[data-project="seasonal-menus"] .case-artwork > .case-section:has(.case-grid > figure:only-child) > h2 { inline-size: 100%; }
 }
 
+/* Graphic design: the first three independent projects share one desktop row.
+   Ratio-weighted columns keep the original images at the same visible height. */
+@media (min-width: 861px) {
+  [data-theme="showcase"] .case[data-project="graphic-design"] .case-artwork {
+    display: grid;
+    grid-template-columns: minmax(0, .75fr) minmax(0, .8fr) minmax(0, 1fr);
+    column-gap: var(--case-art-gap);
+    row-gap: 0;
+    align-items: start;
+  }
+  [data-theme="showcase"] .case[data-project="graphic-design"] .case-artwork > .case-section {
+    grid-column: 1 / -1;
+  }
+  [data-theme="showcase"] .case[data-project="graphic-design"] .case-artwork > :is(#khans-favor, #spaffy, #ozon) {
+    grid-row: 1 / span 3;
+    display: grid;
+    grid-template-rows: subgrid;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    margin: 0;
+    padding: 0;
+    border-top: 0;
+  }
+  [data-theme="showcase"] .case[data-project="graphic-design"] .case-artwork > #khans-favor { grid-column: 1; }
+  [data-theme="showcase"] .case[data-project="graphic-design"] .case-artwork > #spaffy { grid-column: 2; }
+  [data-theme="showcase"] .case[data-project="graphic-design"] .case-artwork > #ozon { grid-column: 3; }
+  [data-theme="showcase"] .case[data-project="graphic-design"] .case-artwork > :is(#khans-favor, #spaffy, #ozon) h2 {
+    font-size: clamp(22px, 2.2vw, 34px);
+    overflow-wrap: anywhere;
+  }
+  [data-theme="showcase"] .case[data-project="graphic-design"] .case-artwork > :is(#khans-favor, #spaffy, #ozon) .case-grid > figure {
+    inline-size: 100%;
+    max-inline-size: 100%;
+  }
+}
+
 /* Graphic blocks */
 [data-theme="blocks"] {
   --paper: #f6f5f1;
