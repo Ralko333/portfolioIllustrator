@@ -7,6 +7,8 @@
 <title>Сергей Белик — векторный иллюстратор</title>
 <meta name="description" content="Сергей Белик — коммерческий векторный иллюстратор. Проекты для J’PAN в 2022–2025: меню, интерьер, мерч и коллаборации. Личные сюжетные иллюстрации.">
 <link rel="canonical" href="https://ralko333.github.io/portfolioIllustrator/">
+<link rel="alternate" hreflang="ru" href="https://ralko333.github.io/portfolioIllustrator/">
+<link rel="alternate" hreflang="en" href="https://ralko333.github.io/portfolioIllustrator/en/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Сергей Белик — векторный иллюстратор">
 <meta property="og:description" content="Сергей Белик — коммерческий векторный иллюстратор. Проекты для J’PAN в 2022–2025: меню, интерьер, мерч и коллаборации. Личные сюжетные иллюстрации.">
@@ -332,6 +334,7 @@ html:has(.viewer[open]) { overflow: hidden; }
   text-decoration-color: transparent;
 }
 .site-nav a:hover, .text-link:hover { color: var(--link); text-decoration-color: currentColor; }
+.site-nav .language-switch { font-weight: 600; }
 
 .work { padding-block: clamp(22px, 2.8vw, 42px) var(--space); }
 .gallery-column { min-width: 0; }
@@ -1759,7 +1762,7 @@ html:has(.viewer[open]) { overflow: hidden; }
 </style>
 </head>
 <body>
-<a class="skip-link" href="#work">К работам</a>
+<a class="skip-link" href="#work" data-case-label="К иллюстрациям">К работам</a>
 <header class="shell" id="top">
   <div class="header-inner">
     <a class="identity" href="#top" aria-label="Сергей Белик, начало портфолио">
@@ -1767,6 +1770,7 @@ html:has(.viewer[open]) { overflow: hidden; }
     </a>
     <nav class="site-nav" aria-label="Навигация">
       <a href="#work">Работы</a><a href="#about">Обо мне</a><a href="#contact">Контакты</a>
+      <a class="language-switch" href="en/" hreflang="en" lang="en" aria-label="View in English">EN</a>
     </nav>
   </div>
 </header>
@@ -1782,7 +1786,7 @@ html:has(.viewer[open]) { overflow: hidden; }
           <p class="rail-title" lang="en">Imagination Flood</p>
           <p class="rail-description">Книжный магазин, где из раскрытых страниц выплёскивается море.</p>
         </div>
-        <a class="rail-action" href="#case/imagination-flood">Открыть проект <span class="glyph chevron chevron--right" aria-hidden="true"></span></a>
+        <a class="rail-action" href="#case/imagination-flood" data-project-label="Открыть проект «{name}»">Открыть проект <span class="glyph chevron chevron--right" aria-hidden="true"></span></a>
       </div>
     </aside>
     <div class="gallery-column">
@@ -2483,13 +2487,13 @@ SOFTWARE.
 <figcaption><div class="figure-caption-copy"><span>Открытка · момидзи</span></div><button class="image-enlarge" type="button" data-enlarge aria-label="Открыть: Открытка · момидзи"><span class="glyph" aria-hidden="true">+</span></button></figcaption></figure></div></section></div>
 
     <nav class="case-pagination" aria-label="Другие проекты"><a href="#case/hanami" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Ханами"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span><small>Предыдущий проект</small><strong>Ханами</strong></span></a></nav></main></template>
-<dialog class="viewer" aria-labelledby="viewer-name">
+<dialog class="viewer" aria-labelledby="viewer-name" data-image-label="Иллюстрация">
   <header class="viewer-head">
     <p class="viewer-name" id="viewer-name"></p><nav class="viewer-sources" aria-label="Источники" hidden></nav>
     <form class="viewer-actions" method="dialog">
       <button type="button" data-step="-1" aria-label="Предыдущее изображение">←</button>
       <button type="button" data-step="1" aria-label="Следующее изображение">→</button>
-      <button type="button" data-zoom aria-label="Увеличить" title="Увеличить"><span class="viewer-zoom-icon" aria-hidden="true"></span></button>
+      <button type="button" data-zoom data-zoom-out="Уменьшить" aria-label="Увеличить" title="Увеличить"><span class="viewer-zoom-icon" aria-hidden="true"></span></button>
       <button autofocus>Закрыть</button>
     </form>
   </header>
@@ -2518,11 +2522,15 @@ SOFTWARE.
   const caseAssets = JSON.parse(document.querySelector('#case-assets').textContent);
   const footerTop = document.querySelector('[data-page-top]');
   const skip = document.querySelector('.skip-link');
+  const skipHomeLabel = skip.textContent;
+  const languageSwitch = document.querySelector('.language-switch');
+  const alternateLanguageURL = new URL(languageSwitch.href);
   const viewer = document.querySelector('.viewer');
   const stage = viewer.querySelector('.viewer-stage');
   const viewerName = viewer.querySelector('.viewer-name');
   const viewerSources = viewer.querySelector('.viewer-sources');
   const zoom = viewer.querySelector('[data-zoom]');
+  const zoomInLabel = zoom.getAttribute('aria-label');
   const previous = viewer.querySelector('[data-step="-1"]');
   const following = viewer.querySelector('[data-step="1"]');
   const rail = home.querySelector('.gallery-rail');
@@ -2561,7 +2569,7 @@ SOFTWARE.
     railTitle.lang = project.dataset.lang;
     railDescription.textContent = project.dataset.lead;
     railLink.href = '#case/' + project.dataset.projectId;
-    railLink.setAttribute('aria-label', 'Открыть проект «' + project.dataset.name + '»');
+    railLink.setAttribute('aria-label', railLink.dataset.projectLabel.replace('{name}', () => project.dataset.name));
     if (projectInView && !reducedMotion.matches && railCopy.animate) {
       fade?.cancel();
       fade = railCopy.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 170, easing: 'ease-out' });
@@ -2601,6 +2609,8 @@ SOFTWARE.
   }
 
   function renderRoute(initial = false) {
+    alternateLanguageURL.hash = location.hash;
+    languageSwitch.href = alternateLanguageURL.href;
     const next = route();
     const switched = currentCase !== next.project;
     const contactRoute = isShowcase && !next.project && next.anchor === 'contact';
@@ -2621,7 +2631,7 @@ SOFTWARE.
       currentCase = next.project;
       footerTop.href = currentCase ? '#case/' + currentCase : '#top';
       skip.href = currentCase ? '#case/' + currentCase + '/case-content' : '#work';
-      skip.textContent = currentCase ? 'К иллюстрациям' : 'К работам';
+      skip.textContent = currentCase ? skip.dataset.caseLabel : skipHomeLabel;
     }
 
     if (currentCase) {
@@ -2787,7 +2797,7 @@ SOFTWARE.
   function setNative(native) {
     stage.toggleAttribute('data-native', native);
     zoom.toggleAttribute('data-enlarged', native);
-    const label = native ? 'Уменьшить' : 'Увеличить';
+    const label = native ? zoom.dataset.zoomOut : zoomInLabel;
     zoom.setAttribute('aria-label', label);
     zoom.title = label;
     stage.scrollTo(0, 0);
@@ -2805,7 +2815,7 @@ SOFTWARE.
       : source.currentSrc || source.src;
     image.alt = source.alt;
     const caption = figures[index].closest('figure')?.querySelector('.figure-caption-copy span');
-    viewerName.textContent = caption?.textContent || container.querySelector('h1')?.textContent || image.alt || 'Иллюстрация';
+    viewerName.textContent = caption?.textContent || container.querySelector('h1')?.textContent || image.alt || viewer.dataset.imageLabel;
     const sourceLinks = JSON.parse(source.closest('figure')?.dataset.evidenceSources || '[]');
     viewerSources.replaceChildren(...sourceLinks.map(item => {
       const link = document.createElement('a');
