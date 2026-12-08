@@ -459,6 +459,8 @@ html:has(.viewer[open]) { overflow: hidden; }
 .archive-type { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; }
 .archive-row > .glyph { color: var(--link); padding-right: 2px; }
 .archive-row:hover .archive-title, .archive-row[aria-current="true"] .archive-title { color: var(--link); }
+.archive-row--case-cover { grid-template-columns: minmax(0, 1fr) auto; }
+.archive-row--case-cover > img { grid-column: 1 / -1; }
 
 @media (min-width: 861px) {
   .work[data-rail-ready] {
@@ -1901,12 +1903,16 @@ SOFTWARE.
     </div><nav class="related-links" aria-label="Related work"><a class="text-action" href="#case/seasonal-menus">Menu cover illustrations </a></nav>
     <nav class="section-links" aria-label="Project sections"><a href="#case/graphic-design/product-cards">Product cards</a><a href="#case/graphic-design/spaffy">Spaffy</a><a href="#case/graphic-design/space-poster">SPACE</a><a href="#case/graphic-design/menu-layout">J’PAN</a><a href="#case/graphic-design/vlavashe">Vlavashe</a><a href="#case/graphic-design/publications">Published work</a></nav>
     <div class="case-content" id="case-content" tabindex="-1"><div class="case-artwork" data-image-group="">
-    <article class="case-section project" style="--group-ratio:0.750000000;--group-columns:1">
-      <a class="archive-row" href="#case/graphic-design/product-cards" aria-labelledby="caption-product-cards">
-        <span class="archive-image preview-glass-block"><img alt="" width="1056" height="1408" decoding="async" loading="eager" data-asset="khans-favor.png"></span>
-        <span><strong class="archive-title" id="caption-product-cards">Product cards</strong><span class="archive-type">Khan’s Favor, DualSense, GeForce RTX 5090</span></span>
-        <span class="glyph chevron chevron--right" aria-hidden="true"></span>
-      </a>
+    <article class="case-section project" style="--group-largest-ratio:0.750000000;--group-ratio:0.750000000;--group-columns:1">
+      <div class="case-grid" style="--case-columns:1;--row-ratio:0.750000000">
+        <figure class="case-figure" style="--art-ratio:0.750000000">
+          <a class="archive-row archive-row--case-cover" href="#case/graphic-design/product-cards" aria-labelledby="caption-product-cards">
+            <img alt="" width="1056" height="1408" decoding="async" loading="eager" data-asset="khans-favor.png">
+            <span><strong class="archive-title" id="caption-product-cards">Product cards</strong><span class="archive-type">Khan’s Favor, DualSense, GeForce RTX 5090</span></span>
+            <span class="glyph chevron chevron--right" aria-hidden="true"></span>
+          </a>
+        </figure>
+      </div>
     </article>
     <section class="case-section" id="spaffy" style="--group-largest-ratio:0.800000000;--group-ratio:0.800000000;--group-columns:1">
     <h2>Spaffy</h2>
