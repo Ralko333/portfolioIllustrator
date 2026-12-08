@@ -1089,7 +1089,7 @@ html:has(.viewer[open]) { overflow: hidden; }
   grid-column: 1 / -1;
   padding: clamp(13px, 2vw, 29px);
 }
-[data-theme="showcase"] :is(#work-hanami, #work-sailor-moon) .archive-image {
+[data-theme="showcase"] #work-sailor-moon .archive-image {
   padding: clamp(4px, .55vw, 8px);
 }
 [data-theme="showcase"] .profile {
@@ -1825,13 +1825,6 @@ html:has(.viewer[open]) { overflow: hidden; }
       <span class="glyph chevron chevron--right" aria-hidden="true"></span>
     </a>
   </article>
-<article class="project" id="work-stickers" data-project-id="stickers" data-name="Стикеры" data-lead="Стикеры к осени, Хэллоуину и 14 февраля." data-lang="ru">
-    <a class="archive-row" href="#case/stickers" aria-labelledby="caption-stickers">
-      <span class="archive-image preview-glass-block"><img src="V2/media/72253bf37d6796945a189978.webp" data-source="previews/autumn-pack-1.webp" width="2000" height="2000" alt="Осенний набор — стикер 1" decoding="async" loading="lazy"></span>
-      <span><strong class="archive-title" id="caption-stickers">Стикеры</strong><span class="archive-type">Сезонные наборы для J’PAN</span></span>
-      <span class="glyph chevron chevron--right" aria-hidden="true"></span>
-    </a>
-  </article>
 <article class="project" id="work-graphic-design" data-project-id="graphic-design" data-name="Графический дизайн" data-lead="Карточки товаров, меню J’PAN, буклет «Влаваше», макет Spaffy и выставочный постер SPACE." data-lang="ru">
     <a class="archive-row" href="#case/graphic-design" aria-labelledby="caption-graphic-design">
       <span class="archive-image preview-glass-block"><img src="V2/media/space-always-a-dream.webp?v=f010b52" data-source="space-always-a-dream.webp" width="1024" height="1440" alt="SPACE — ALWAYS A DREAM — концептуальный выставочный постер" decoding="async" loading="lazy"></span>
@@ -1839,17 +1832,17 @@ html:has(.viewer[open]) { overflow: hidden; }
       <span class="glyph chevron chevron--right" aria-hidden="true"></span>
     </a>
   </article>
+<article class="project" id="work-stickers" data-project-id="stickers" data-name="Стикеры" data-lead="Стикеры к осени, Хэллоуину и 14 февраля." data-lang="ru">
+    <a class="archive-row" href="#case/stickers" aria-labelledby="caption-stickers">
+      <span class="archive-image preview-glass-block"><img src="V2/media/72253bf37d6796945a189978.webp" data-source="previews/autumn-pack-1.webp" width="2000" height="2000" alt="Осенний набор — стикер 1" decoding="async" loading="lazy"></span>
+      <span><strong class="archive-title" id="caption-stickers">Стикеры</strong><span class="archive-type">Сезонные наборы для J’PAN</span></span>
+      <span class="glyph chevron chevron--right" aria-hidden="true"></span>
+    </a>
+  </article>
 <article class="project" id="work-sailor-moon" data-project-id="sailor-moon" data-name="Сэйлор Мун" data-lead="Четыре иллюстрации для промо, стикеров и флажков." data-lang="ru">
     <a class="archive-row" href="#case/sailor-moon" aria-labelledby="caption-sailor-moon">
       <span class="archive-image preview-glass-block"><img src="V2/media/b0c441e39f5b2d415677068f.webp" data-source="previews/sailor-moon-1.webp" width="1625" height="2600" alt="" decoding="async" loading="lazy"></span>
       <span><strong class="archive-title" id="caption-sailor-moon">Сэйлор Мун</strong><span class="archive-type">Серия иллюстраций для J’PAN</span></span>
-      <span class="glyph chevron chevron--right" aria-hidden="true"></span>
-    </a>
-  </article>
-<article class="project" id="work-hanami" data-project-id="hanami" data-name="Ханами" data-lead="Два принта для футболок к фестивалю Ханами." data-lang="ru">
-    <a class="archive-row" href="#case/hanami" aria-labelledby="caption-hanami">
-      <span class="archive-image preview-glass-block"><img src="V2/media/5d8b8c6a6c58724a3478f0a4.webp" data-source="previews/hanami-print-1-cropped.webp" width="900" height="1338" alt="" decoding="async" loading="lazy"></span>
-      <span><strong class="archive-title" id="caption-hanami">Ханами</strong><span class="archive-type">Принты для фестивального мерча</span></span>
       <span class="glyph chevron chevron--right" aria-hidden="true"></span>
     </a>
   </article>
@@ -1918,7 +1911,7 @@ SOFTWARE.
 </footer>
 <template data-case="graphic-design" data-title="Графический дизайн — Сергей Белик"><main class="case shell" data-project="graphic-design">
     <div class="case-toolbar"><a class="case-back text-action" href="#work/graphic-design"><span class="glyph chevron chevron--left" aria-hidden="true"></span> Все работы</a>
-    <nav class="case-pagination case-pagination--compact" aria-label="Быстрый переход между проектами"><a href="#case/stickers" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Стикеры"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span>Назад</span></a><a href="#case/sailor-moon" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Сэйлор Мун"><span>Далее</span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></div><div class="case-intro"><header class="case-title">
+    <nav class="case-pagination case-pagination--compact" aria-label="Быстрый переход между проектами"><a href="#case/world-cuisines" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Кухни мира"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span>Назад</span></a><a href="#case/stickers" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Стикеры"><span>Далее</span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></div><div class="case-intro"><header class="case-title">
       <h1>Графический дизайн</h1>
       <p>Карточки товаров Khan’s Favor, DualSense и GeForce RTX 5090, макет для Instagram Spaffy, концептуальный выставочный постер SPACE, вёрстка зимнего меню J’PAN и буклет для «Влаваше».</p>
     </header>
@@ -1985,7 +1978,7 @@ SOFTWARE.
   </figure></div>
   </section></div><section class="case-evidence" id="publications" data-image-group><h2>Публикации</h2><nav class="evidence-links" aria-label="Источники публикаций"><a class="text-action" href="https://t.me/jpan_bistro/5231" target="_blank" rel="noopener noreferrer">Релиз зимнего меню J’PAN </a></nav></section></div>
 
-    <nav class="case-pagination" aria-label="Другие проекты"><a href="#case/stickers" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Стикеры"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span><small>Предыдущий проект</small><strong>Стикеры</strong></span></a><a href="#case/sailor-moon" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Сэйлор Мун"><span><small>Следующий проект</small><strong>Сэйлор Мун</strong></span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></main></template>
+    <nav class="case-pagination" aria-label="Другие проекты"><a href="#case/world-cuisines" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Кухни мира"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span><small>Предыдущий проект</small><strong>Кухни мира</strong></span></a><a href="#case/stickers" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Стикеры"><span><small>Следующий проект</small><strong>Стикеры</strong></span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></main></template>
 <template data-case="graphic-design/product-cards" data-title="Карточки товаров — Сергей Белик">
   <main class="case shell" data-project="product-cards">
     <div class="case-toolbar">
@@ -2041,34 +2034,34 @@ SOFTWARE.
     </div>
   </main>
 </template>
-<template data-case="hanami" data-title="Ханами — Сергей Белик"><main class="case shell" data-project="hanami">
-    <div class="case-toolbar"><a class="case-back text-action" href="#work/hanami"><span class="glyph chevron chevron--left" aria-hidden="true"></span> Все работы</a>
-    <nav class="case-pagination case-pagination--compact" aria-label="Быстрый переход между проектами"><a href="#case/sailor-moon" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Сэйлор Мун"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span>Назад</span></a><a href="#case/other-illustrations" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Другие иллюстрации"><span>Далее</span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></div><div class="case-intro"><header class="case-title">
+<template data-case="other-illustrations/hanami" data-title="Ханами — Сергей Белик"><main class="case shell" data-project="hanami">
+    <div class="case-toolbar"><a class="case-back text-action" href="#case/other-illustrations"><span class="glyph chevron chevron--left" aria-hidden="true"></span> Другие иллюстрации</a></div>
+    <div class="case-intro"><header class="case-title">
       <h1>Ханами</h1>
       <p>Два принта для футболок J’PAN, выпущенных к фестивалю Ханами.</p>
     </header>
     <dl class="case-facts"><div><dt>Клиент</dt><dd>J’PAN</dd></div><div><dt>Моя работа</dt><dd>Иллюстрация принтов и подготовка к печати</dd></div><div><dt>Носитель</dt><dd>Футболки</dd></div></dl>
 
 
-    </div><nav class="section-links" aria-label="Разделы проекта"><a href="#case/hanami/0">Работы</a><a href="#case/hanami/publications">Публикации</a></nav><div class="case-content" id="case-content" tabindex="-1"><div class="case-artwork" data-image-group=""><section class="case-section" id="0" style="--group-largest-ratio:0.772532189;--group-ratio:1.445188439;--group-columns:2">
+    </div><nav class="section-links" aria-label="Разделы проекта"><a href="#case/other-illustrations/hanami/0">Работы</a><a href="#case/other-illustrations/hanami/publications">Публикации</a></nav><div class="case-content" id="case-content" tabindex="-1"><div class="case-artwork" data-image-group=""><section class="case-section" id="0" style="--group-largest-ratio:0.772532189;--group-ratio:1.445188439;--group-columns:2">
 
 
     <div class="case-grid" style="--case-columns:2;--row-ratio:1.445188439"><figure class="case-figure" style="--art-ratio:0.672656250" data-figure-role="original">
-    <a class="media-link" href="#case/hanami/0" aria-label="Увеличить: Ханами — принт 1">
+    <a class="media-link" href="#case/other-illustrations/hanami/0" aria-label="Увеличить: Ханами — принт 1">
       <img alt="Ханами — принт 1" width="900" height="1338" loading="eager" decoding="async" fetchpriority="high" data-asset="previews/hanami-print-1-cropped.webp">
     </a>
     <figcaption><div class="figure-caption-copy"><span>Ханами — принт 1</span></div><button class="image-enlarge" type="button" data-enlarge aria-label="Увеличить: Ханами — принт 1"><span class="glyph" aria-hidden="true">+</span></button></figcaption>
   </figure><figure class="case-figure" style="--art-ratio:0.772532189" data-figure-role="original">
-    <a class="media-link" href="#case/hanami/0" aria-label="Увеличить: Ханами — принт 2">
+    <a class="media-link" href="#case/other-illustrations/hanami/0" aria-label="Увеличить: Ханами — принт 2">
       <img alt="Ханами — принт 2" width="900" height="1165" loading="eager" decoding="async" data-asset="previews/hanami-print-2-cropped.webp">
     </a>
     <figcaption><div class="figure-caption-copy"><span>Ханами — принт 2</span></div><button class="image-enlarge" type="button" data-enlarge aria-label="Увеличить: Ханами — принт 2"><span class="glyph" aria-hidden="true">+</span></button></figcaption>
   </figure></div>
   </section></div><section class="case-evidence" id="publications" data-image-group><h2>Публикации</h2><div class="evidence-grid"><figure class="case-figure case-figure--proof" data-figure-role="proof" data-evidence-sources="[{&quot;href&quot;:&quot;https://www.instagram.com/reel/Cqm26mFvVLe/?igshid=YmMyMTA2M2Y%3D&quot;,&quot;label&quot;:&quot;Источник&quot;}]" style="--media-ratio:0.706666667">
-<a class="media-link" href="#case/hanami/publications" aria-label="Открыть: Ханами · мерч"><img data-asset="previews/hanami-merch-proof.webp" width="265" height="375" loading="lazy" decoding="async" alt="Ханами · мерч"></a>
+<a class="media-link" href="#case/other-illustrations/hanami/publications" aria-label="Открыть: Ханами · мерч"><img data-asset="previews/hanami-merch-proof.webp" width="265" height="375" loading="lazy" decoding="async" alt="Ханами · мерч"></a>
 <figcaption><div class="figure-caption-copy"><span>Ханами · мерч</span></div><button class="image-enlarge" type="button" data-enlarge aria-label="Открыть: Ханами · мерч"><span class="glyph" aria-hidden="true">+</span></button></figcaption></figure></div></section></div>
 
-    <nav class="case-pagination" aria-label="Другие проекты"><a href="#case/sailor-moon" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Сэйлор Мун"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span><small>Предыдущий проект</small><strong>Сэйлор Мун</strong></span></a><a href="#case/other-illustrations" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Другие иллюстрации"><span><small>Следующий проект</small><strong>Другие иллюстрации</strong></span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></main></template>
+    </main></template>
 <template data-case="imagination-flood" data-title="Imagination Flood — Сергей Белик"><main class="case shell" data-project="imagination-flood">
     <div class="case-toolbar"><a class="case-back text-action" href="#work/imagination-flood"><span class="glyph chevron chevron--left" aria-hidden="true"></span> Все работы</a>
     <nav class="case-pagination case-pagination--compact" aria-label="Быстрый переход между проектами"><a href="#case/sberprime" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: J’PAN × СберПрайм"><span>Далее</span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></div><div class="case-intro case-intro--single"><header class="case-title">
@@ -2113,7 +2106,7 @@ SOFTWARE.
     <nav class="case-pagination" aria-label="Другие проекты"><a href="#case/seasonal-menus" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Сезонные меню"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span><small>Предыдущий проект</small><strong>Сезонные меню</strong></span></a><a href="#case/world-cuisines" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Кухни мира"><span><small>Следующий проект</small><strong>Кухни мира</strong></span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></main></template>
 <template data-case="sailor-moon" data-title="Сэйлор Мун — Сергей Белик"><main class="case shell" data-project="sailor-moon">
     <div class="case-toolbar"><a class="case-back text-action" href="#work/sailor-moon"><span class="glyph chevron chevron--left" aria-hidden="true"></span> Все работы</a>
-    <nav class="case-pagination case-pagination--compact" aria-label="Быстрый переход между проектами"><a href="#case/graphic-design" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Графический дизайн"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span>Назад</span></a><a href="#case/hanami" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Ханами"><span>Далее</span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></div><div class="case-intro"><header class="case-title">
+    <nav class="case-pagination case-pagination--compact" aria-label="Быстрый переход между проектами"><a href="#case/stickers" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Стикеры"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span>Назад</span></a><a href="#case/other-illustrations" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Другие иллюстрации"><span>Далее</span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></div><div class="case-intro"><header class="case-title">
       <h1>Сэйлор Мун</h1>
       <p>Четыре иллюстрации по мотивам Сэйлор Мун для J’PAN к 14 февраля. Серию использовали в промоматериалах, на стикерах и флажках для блюд.</p>
     </header>
@@ -2154,7 +2147,7 @@ SOFTWARE.
 <a class="media-link" href="#case/sailor-moon/publications" aria-label="Открыть: Сэйлор Мун · серия"><img data-asset="previews/sailor-live-4.webp" width="639" height="1025" loading="lazy" decoding="async" alt="Сэйлор Мун · серия"></a>
 <figcaption><div class="figure-caption-copy"><span>Сэйлор Мун · серия</span></div><button class="image-enlarge" type="button" data-enlarge aria-label="Открыть: Сэйлор Мун · серия"><span class="glyph" aria-hidden="true">+</span></button></figcaption></figure></div><nav class="evidence-links" aria-label="Источники публикаций"><a class="text-action" href="https://t.me/jpan_bistro/1172" target="_blank" rel="noopener noreferrer">Сэйлор Мун - 1 </a><a class="text-action" href="https://t.me/jpan_bistro/1182" target="_blank" rel="noopener noreferrer">Сэйлор Мун - 2 </a><a class="text-action" href="https://t.me/jpan_bistro/1190" target="_blank" rel="noopener noreferrer">Сэйлор Мун - 3 </a></nav></section></div>
 
-    <nav class="case-pagination" aria-label="Другие проекты"><a href="#case/graphic-design" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Графический дизайн"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span><small>Предыдущий проект</small><strong>Графический дизайн</strong></span></a><a href="#case/hanami" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Ханами"><span><small>Следующий проект</small><strong>Ханами</strong></span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></main></template>
+    <nav class="case-pagination" aria-label="Другие проекты"><a href="#case/stickers" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Стикеры"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span><small>Предыдущий проект</small><strong>Стикеры</strong></span></a><a href="#case/other-illustrations" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Другие иллюстрации"><span><small>Следующий проект</small><strong>Другие иллюстрации</strong></span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></main></template>
 <template data-case="sberprime" data-title="J’PAN × СберПрайм — Сергей Белик"><main class="case shell" data-project="sberprime">
     <div class="case-toolbar"><a class="case-back text-action" href="#work/sberprime"><span class="glyph chevron chevron--left" aria-hidden="true"></span> Все работы</a>
     <nav class="case-pagination case-pagination--compact" aria-label="Быстрый переход между проектами"><a href="#case/imagination-flood" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Imagination Flood"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span>Назад</span></a><a href="#case/seasonal-menus" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Сезонные меню"><span>Далее</span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></div><div class="case-intro"><header class="case-title">
@@ -2337,7 +2330,7 @@ SOFTWARE.
     <nav class="case-pagination" aria-label="Другие проекты"><a href="#case/sberprime" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: J’PAN × СберПрайм"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span><small>Предыдущий проект</small><strong>J’PAN × СберПрайм</strong></span></a><a href="#case/interior-panel" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Интерьерное панно"><span><small>Следующий проект</small><strong>Интерьерное панно</strong></span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></main></template>
 <template data-case="stickers" data-title="Стикеры — Сергей Белик"><main class="case shell" data-project="stickers">
     <div class="case-toolbar"><a class="case-back text-action" href="#work/stickers"><span class="glyph chevron chevron--left" aria-hidden="true"></span> Все работы</a>
-    <nav class="case-pagination case-pagination--compact" aria-label="Быстрый переход между проектами"><a href="#case/world-cuisines" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Кухни мира"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span>Назад</span></a><a href="#case/graphic-design" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Графический дизайн"><span>Далее</span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></div><div class="case-intro"><header class="case-title">
+    <nav class="case-pagination case-pagination--compact" aria-label="Быстрый переход между проектами"><a href="#case/graphic-design" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Графический дизайн"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span>Назад</span></a><a href="#case/sailor-moon" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Сэйлор Мун"><span>Далее</span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></div><div class="case-intro"><header class="case-title">
       <h1>Стикеры</h1>
       <p>Сезонные наборы для J’PAN — к осени, Хэллоуину и 14 февраля. Стикеры дарили гостям, использовали в промо и включали в подарки к мероприятиям.</p>
     </header>
@@ -2424,10 +2417,10 @@ SOFTWARE.
 <a class="media-link" href="#case/stickers/12" aria-label="Открыть: Хэллоуин · стикер"><img data-asset="previews/halloween-sticker-live.webp" width="711" height="550" loading="lazy" decoding="async" alt="Хэллоуин · стикер"></a>
 <figcaption><div class="figure-caption-copy"><span>Хэллоуин · стикер</span></div><button class="image-enlarge" type="button" data-enlarge aria-label="Открыть: Хэллоуин · стикер"><span class="glyph" aria-hidden="true">+</span></button></figcaption></figure></div></section></div>
 
-    <nav class="case-pagination" aria-label="Другие проекты"><a href="#case/world-cuisines" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Кухни мира"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span><small>Предыдущий проект</small><strong>Кухни мира</strong></span></a><a href="#case/graphic-design" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Графический дизайн"><span><small>Следующий проект</small><strong>Графический дизайн</strong></span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></main></template>
+    <nav class="case-pagination" aria-label="Другие проекты"><a href="#case/graphic-design" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Графический дизайн"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span><small>Предыдущий проект</small><strong>Графический дизайн</strong></span></a><a href="#case/sailor-moon" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Сэйлор Мун"><span><small>Следующий проект</small><strong>Сэйлор Мун</strong></span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></main></template>
 <template data-case="world-cuisines" data-title="Кухни мира — Сергей Белик"><main class="case shell" data-project="world-cuisines">
     <div class="case-toolbar"><a class="case-back text-action" href="#work/world-cuisines"><span class="glyph chevron chevron--left" aria-hidden="true"></span> Все работы</a>
-    <nav class="case-pagination case-pagination--compact" aria-label="Быстрый переход между проектами"><a href="#case/interior-panel" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Интерьерное панно"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span>Назад</span></a><a href="#case/stickers" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Стикеры"><span>Далее</span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></div><div class="case-intro"><header class="case-title">
+    <nav class="case-pagination case-pagination--compact" aria-label="Быстрый переход между проектами"><a href="#case/interior-panel" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Интерьерное панно"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span>Назад</span></a><a href="#case/graphic-design" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Графический дизайн"><span>Далее</span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></div><div class="case-intro"><header class="case-title">
       <h1>Кухни мира</h1>
       <p>Серия иллюстраций в формате почтовых марок для ивента J’PAN, посвящённого кухням разных стран. Марки дарили гостям.</p>
     </header>
@@ -2464,14 +2457,14 @@ SOFTWARE.
 <a class="media-link" href="#case/world-cuisines/publications" aria-label="Открыть: Кухни мира · напитки"><img data-asset="previews/world-live-2.webp" width="1024" height="1280" loading="lazy" decoding="async" alt="Кухни мира · напитки"></a>
 <figcaption><div class="figure-caption-copy"><span>Кухни мира · напитки</span></div><button class="image-enlarge" type="button" data-enlarge aria-label="Открыть: Кухни мира · напитки"><span class="glyph" aria-hidden="true">+</span></button></figcaption></figure></div></section></div>
 
-    <nav class="case-pagination" aria-label="Другие проекты"><a href="#case/interior-panel" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Интерьерное панно"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span><small>Предыдущий проект</small><strong>Интерьерное панно</strong></span></a><a href="#case/stickers" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Стикеры"><span><small>Следующий проект</small><strong>Стикеры</strong></span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></main></template>
+    <nav class="case-pagination" aria-label="Другие проекты"><a href="#case/interior-panel" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Интерьерное панно"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span><small>Предыдущий проект</small><strong>Интерьерное панно</strong></span></a><a href="#case/graphic-design" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Графический дизайн"><span><small>Следующий проект</small><strong>Графический дизайн</strong></span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></main></template>
 <template data-case="other-illustrations" data-title="Другие иллюстрации | Сергей Белик"><main class="case shell" data-project="other-illustrations">
     <div class="case-toolbar"><a class="case-back text-action" href="#work/other-illustrations"><span class="glyph chevron chevron--left" aria-hidden="true"></span> Все работы</a>
-    <nav class="case-pagination case-pagination--compact" aria-label="Быстрый переход между проектами"><a href="#case/hanami" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Ханами"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span>Назад</span></a></nav></div><div class="case-intro case-intro--single"><header class="case-title">
+    <nav class="case-pagination case-pagination--compact" aria-label="Быстрый переход между проектами"><a href="#case/sailor-moon" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Сэйлор Мун"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span>Назад</span></a></nav></div><div class="case-intro case-intro--single"><header class="case-title">
       <h1>Другие иллюстрации</h1>
       <p>Иллюстрации для меню, фестивалей и стикеров J’PAN.</p>
     </header>
-    </div><nav class="section-links" aria-label="Разделы проекта"><a href="#case/other-illustrations/6">Вилли Вонка</a><a href="#case/other-illustrations/1">Зимняя панорама</a><a href="#case/other-illustrations/2">Дракон</a><a href="#case/other-illustrations/3">Открытка</a><a href="#case/other-illustrations/5">Новогодняя иллюстрация</a><a href="#case/other-illustrations/publications">Публикации</a></nav>
+    </div><nav class="section-links" aria-label="Разделы проекта"><a href="#case/other-illustrations/6">Вилли Вонка</a><a href="#case/other-illustrations/1">Зимняя панорама</a><a href="#case/other-illustrations/2">Дракон</a><a href="#case/other-illustrations/3">Открытка</a><a href="#case/other-illustrations/5">Новогодняя иллюстрация</a><a href="#case/other-illustrations/hanami">Ханами</a><a href="#case/other-illustrations/publications">Публикации</a></nav>
     <div class="case-content" id="case-content" tabindex="-1"><div class="case-artwork" data-image-group=""><section class="case-section" id="6" style="--group-largest-ratio:0.707031250;--group-ratio:0.707031250;--group-columns:1">
     <h2>Вилли Вонка</h2>
 
@@ -2517,7 +2510,19 @@ SOFTWARE.
     </a>
     <figcaption><div class="figure-caption-copy"><span>Новогодняя иллюстрация — стикер.</span></div><button class="image-enlarge" type="button" data-enlarge aria-label="Увеличить: Новогодняя иллюстрация — стикер."><span class="glyph" aria-hidden="true">+</span></button></figcaption>
   </figure></div>
-  </section></div><section class="case-evidence" id="publications" data-image-group><h2>Публикации</h2><div class="evidence-grid"><figure class="case-figure case-figure--proof" data-figure-role="proof" data-evidence-sources="[{&quot;href&quot;:&quot;https://t.me/jpan_bistro/2657&quot;,&quot;label&quot;:&quot;Источник&quot;}]" style="--media-ratio:0.728813559">
+  </section>
+    <article class="case-section project" style="--group-largest-ratio:0.672645740;--group-ratio:0.672645740;--group-columns:1">
+      <div class="case-grid" style="--case-columns:1;--row-ratio:0.672645740">
+        <figure class="case-figure" style="--art-ratio:0.672645740">
+          <a class="archive-row archive-row--case-cover" href="#case/other-illustrations/hanami" aria-labelledby="caption-hanami">
+            <img alt="" width="900" height="1338" decoding="async" loading="lazy" data-asset="previews/hanami-print-1-cropped.webp">
+            <span><strong class="archive-title" id="caption-hanami">Ханами</strong><span class="archive-type">Принты для фестивального мерча</span></span>
+            <span class="glyph chevron chevron--right" aria-hidden="true"></span>
+          </a>
+        </figure>
+      </div>
+    </article>
+    </div><section class="case-evidence" id="publications" data-image-group><h2>Публикации</h2><div class="evidence-grid"><figure class="case-figure case-figure--proof" data-figure-role="proof" data-evidence-sources="[{&quot;href&quot;:&quot;https://t.me/jpan_bistro/2657&quot;,&quot;label&quot;:&quot;Источник&quot;}]" style="--media-ratio:0.728813559">
 <a class="media-link" href="#case/other-illustrations/publications" aria-label="Открыть: Вилли Вонка · применение"><img data-asset="previews/wonka-live.webp" width="645" height="885" loading="lazy" decoding="async" alt="Вилли Вонка · применение"></a>
 <figcaption><div class="figure-caption-copy"><span>Вилли Вонка · применение</span></div><button class="image-enlarge" type="button" data-enlarge aria-label="Открыть: Вилли Вонка · применение"><span class="glyph" aria-hidden="true">+</span></button></figcaption></figure><figure class="case-figure case-figure--proof" data-figure-role="proof" data-evidence-sources="[{&quot;href&quot;:&quot;https://t.me/jpan_bistro/1012&quot;,&quot;label&quot;:&quot;Источник&quot;}]" style="--media-ratio:0.891304348">
 <a class="media-link" href="#case/other-illustrations/publications" aria-label="Открыть: Вилли Вонка · плейлист"><img data-asset="previews/newyear-live.webp" width="615" height="690" loading="lazy" decoding="async" alt="Вилли Вонка · плейлист"></a>
@@ -2525,7 +2530,7 @@ SOFTWARE.
 <a class="media-link" href="#case/other-illustrations/publications" aria-label="Открыть: Открытка · момидзи"><img data-asset="previews/autumn-live-2.webp" width="781" height="1280" loading="lazy" decoding="async" alt="Открытка · момидзи"></a>
 <figcaption><div class="figure-caption-copy"><span>Открытка · момидзи</span></div><button class="image-enlarge" type="button" data-enlarge aria-label="Открыть: Открытка · момидзи"><span class="glyph" aria-hidden="true">+</span></button></figcaption></figure></div></section></div>
 
-    <nav class="case-pagination" aria-label="Другие проекты"><a href="#case/hanami" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Ханами"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span><small>Предыдущий проект</small><strong>Ханами</strong></span></a></nav></main></template>
+    <nav class="case-pagination" aria-label="Другие проекты"><a href="#case/sailor-moon" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Сэйлор Мун"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span><small>Предыдущий проект</small><strong>Сэйлор Мун</strong></span></a></nav></main></template>
 <dialog class="viewer" aria-labelledby="viewer-name" data-image-label="Иллюстрация">
   <header class="viewer-head">
     <p class="viewer-name" id="viewer-name"></p><nav class="viewer-sources" aria-label="Источники" hidden></nav>
@@ -2622,6 +2627,11 @@ SOFTWARE.
 
   function route() {
     const [section, name, anchor, subsectionAnchor] = location.hash.slice(1).split('/');
+    if (name === 'hanami' && (section === 'case' || section === 'work')) {
+      return section === 'case'
+        ? { project: 'other-illustrations/hanami', anchor }
+        : { project: null, anchor: section, galleryItem: 'other-illustrations' };
+    }
     if (section === 'case' && templates.has(name)) {
       const subsection = name + '/' + anchor;
       if (templates.has(subsection)) return { project: subsection, anchor: subsectionAnchor };
