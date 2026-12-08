@@ -1493,29 +1493,6 @@ html:has(.viewer[open]) { overflow: hidden; }
   [data-theme="showcase"] .case[data-project="seasonal-menus"] .case-artwork > .case-section:has(.case-grid > figure:only-child) > h2 { inline-size: 100%; }
 }
 
-/* Product cards: the Khan’s Favor cover leads the group. */
-[data-theme="showcase"] .case .case-artwork > #product-cards {
-  max-inline-size: min(100%, 1120px);
-}
-.product-cards-grid,
-.product-cards-secondary {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  gap: clamp(24px, 3vw, 42px);
-}
-.product-cards-grid .case-subtitle { margin-block-start: 0; }
-.product-cards-grid .group-description { margin-bottom: 12px; }
-.product-cards-grid .case-figure img {
-  inline-size: 100%;
-  block-size: auto;
-}
-@media (min-width: 861px) {
-  .product-cards-grid {
-    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-  }
-}
-
 /* Graphic blocks */
 [data-theme="blocks"] {
   --paper: #f6f5f1;
@@ -1923,43 +1900,15 @@ SOFTWARE.
     <dl class="case-facts"><div><dt>Project</dt><dd>Khan’s Favor, Spaffy, personal project, J’PAN, Vlavashe</dd></div><div><dt>My role</dt><dd>Layout and typography</dd></div><div><dt>Format</dt><dd>Print and digital layouts</dd></div></dl>
     </div><nav class="related-links" aria-label="Related work"><a class="text-action" href="#case/seasonal-menus">Menu cover illustrations </a></nav>
     <nav class="section-links" aria-label="Project sections"><a href="#case/graphic-design/product-cards">Product cards</a><a href="#case/graphic-design/spaffy">Spaffy</a><a href="#case/graphic-design/space-poster">SPACE</a><a href="#case/graphic-design/menu-layout">J’PAN</a><a href="#case/graphic-design/vlavashe">Vlavashe</a><a href="#case/graphic-design/publications">Published work</a></nav>
-    <div class="case-content" id="case-content" tabindex="-1"><div class="case-artwork" data-image-group=""><section class="case-section" id="product-cards" data-image-group style="--group-largest-ratio:1">
-    <h2>Product cards</h2>
-    <div class="product-cards-grid">
-      <article id="khans-favor">
-        <h3 class="case-subtitle">Khan’s Favor</h3>
-        <p class="group-description">Fragrance ad for Khan’s Favor. I developed the composition, typography, and product presentation. <a class="text-action" href="https://www.figma.com/design/Sy3Ta66f48FFozmAExcprL/Untitled?node-id=5-2&amp;t=UlSWMPc4zZvWQHIH-1" target="_blank" rel="noopener noreferrer">View the design in Figma</a>.</p>
-        <figure class="case-figure" data-figure-role="original">
-          <a class="media-link" href="#case/graphic-design/khans-favor" aria-label="Enlarge image: Khan’s Favor">
-            <img alt="Khan’s Favor fragrance ad" width="1056" height="1408" loading="eager" decoding="async" fetchpriority="high" data-asset="khans-favor.png">
-          </a>
-          <figcaption><div class="figure-caption-copy"><span>Khan’s Favor · fragrance ad</span></div><button class="image-enlarge" type="button" data-enlarge aria-label="Enlarge image: Khan’s Favor"><span class="glyph" aria-hidden="true">+</span></button></figcaption>
-        </figure>
-      </article>
-      <div class="product-cards-secondary">
-        <article id="ozon">
-          <h3 class="case-subtitle">PS5 DualSense</h3>
-          <p class="group-description">An Ozon product listing with an infographic about the DualSense controller.</p>
-          <figure class="case-figure" data-figure-role="original">
-            <a class="media-link" href="#case/graphic-design/ozon" aria-label="Enlarge image: Ozon product listing · DualSense">
-              <img alt="Ozon product listing · DualSense" width="1536" height="1536" loading="lazy" decoding="async" data-asset="ozon-dualsense.jpg">
-            </a>
-            <figcaption><div class="figure-caption-copy"><span>Ozon product listing · DualSense</span></div><button class="image-enlarge" type="button" data-enlarge aria-label="Enlarge image: Ozon product listing · DualSense"><span class="glyph" aria-hidden="true">+</span></button></figcaption>
-          </figure>
-        </article>
-        <article id="rtx-5090">
-          <h3 class="case-subtitle">GeForce RTX 5090 Founders Edition</h3>
-          <p class="group-description">Graphics card artwork comparing frame rates in 4K with ray tracing, based on testing by Tom’s Hardware.</p>
-          <figure class="case-figure" data-figure-role="original">
-            <a class="media-link" href="#case/graphic-design/rtx-5090" aria-label="Enlarge image: GeForce RTX 5090 Founders Edition">
-              <img alt="GeForce RTX 5090 product card with a frame-rate comparison against RTX 5080" width="1229" height="1536" loading="lazy" decoding="async" data-asset="rtx-5090-product-card.jpg">
-            </a>
-            <figcaption><div class="figure-caption-copy"><span>GeForce RTX 5090 · product card</span></div><button class="image-enlarge" type="button" data-enlarge aria-label="Enlarge image: GeForce RTX 5090 Founders Edition"><span class="glyph" aria-hidden="true">+</span></button></figcaption>
-          </figure>
-        </article>
-      </div>
-    </div>
-  </section><section class="case-section" id="spaffy" style="--group-largest-ratio:0.800000000;--group-ratio:0.800000000;--group-columns:1">
+    <div class="case-content" id="case-content" tabindex="-1"><div class="case-artwork" data-image-group="">
+    <article class="case-section project" style="--group-ratio:0.750000000;--group-columns:1">
+      <a class="archive-row" href="#case/graphic-design/product-cards" aria-labelledby="caption-product-cards">
+        <span class="archive-image preview-glass-block"><img alt="" width="1056" height="1408" decoding="async" loading="eager" data-asset="khans-favor.png"></span>
+        <span><strong class="archive-title" id="caption-product-cards">Product cards</strong><span class="archive-type">Khan’s Favor, DualSense, GeForce RTX 5090</span></span>
+        <span class="glyph chevron chevron--right" aria-hidden="true"></span>
+      </a>
+    </article>
+    <section class="case-section" id="spaffy" style="--group-largest-ratio:0.800000000;--group-ratio:0.800000000;--group-columns:1">
     <h2>Spaffy</h2>
     <p class="group-description">An Instagram carousel slide wrapping up a series on percentages. The artwork measures 1080 × 1350 px.</p>
     <div class="case-grid" style="--case-columns:1;--row-ratio:0.800000000"><figure class="case-figure" style="--art-ratio:0.800000000" data-figure-role="original">
@@ -2008,6 +1957,61 @@ SOFTWARE.
   </section></div><section class="case-evidence" id="publications" data-image-group><h2>Published work</h2><nav class="evidence-links" aria-label="Publication sources"><a class="text-action" href="https://t.me/jpan_bistro/5231" target="_blank" rel="noopener noreferrer">J’PAN winter menu launch </a></nav></section></div>
 
     <nav class="case-pagination" aria-label="More projects"><a href="#case/stickers" class="case-neighbor case-neighbor--left" aria-label="Previous project: Stickers"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span><small>Previous project</small><strong>Stickers</strong></span></a><a href="#case/sailor-moon" class="case-neighbor case-neighbor--right" aria-label="Next project: Sailor Moon"><span><small>Next project</small><strong>Sailor Moon</strong></span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></main></template>
+<template data-case="graphic-design/product-cards" data-title="Product cards — Sergey Belik">
+  <main class="case shell" data-project="product-cards">
+    <div class="case-toolbar">
+      <a class="case-back text-action" href="#case/graphic-design"><span class="glyph chevron chevron--left" aria-hidden="true"></span> Graphic Design</a>
+    </div>
+    <div class="case-intro case-intro--single">
+      <header class="case-title"><h1>Product cards</h1></header>
+    </div>
+    <nav class="section-links" aria-label="Project sections">
+      <a href="#case/graphic-design/product-cards/khans-favor">Khan’s Favor</a>
+      <a href="#case/graphic-design/product-cards/ozon">DualSense</a>
+      <a href="#case/graphic-design/product-cards/rtx-5090">GeForce RTX 5090</a>
+    </nav>
+    <div class="case-content" id="case-content" tabindex="-1">
+      <div class="case-artwork" data-image-group>
+        <section class="case-section" id="khans-favor" style="--group-ratio:0.750000000;--group-columns:1">
+          <h2>Khan’s Favor</h2>
+          <p class="group-description">Fragrance ad for Khan’s Favor. I developed the composition, typography, and product presentation. <a class="text-action" href="https://www.figma.com/design/Sy3Ta66f48FFozmAExcprL/Untitled?node-id=5-2&amp;t=UlSWMPc4zZvWQHIH-1" target="_blank" rel="noopener noreferrer">View the design in Figma</a>.</p>
+          <div class="case-grid" style="--case-columns:1;--row-ratio:0.750000000">
+            <figure class="case-figure" style="--art-ratio:0.750000000" data-figure-role="original">
+              <a class="media-link" href="#case/graphic-design/product-cards/khans-favor" aria-label="Enlarge image: Khan’s Favor">
+                <img alt="Khan’s Favor fragrance ad" width="1056" height="1408" loading="eager" decoding="async" fetchpriority="high" data-asset="khans-favor.png">
+              </a>
+              <figcaption><div class="figure-caption-copy"><span>Khan’s Favor · fragrance ad</span></div><button class="image-enlarge" type="button" data-enlarge aria-label="Enlarge image: Khan’s Favor"><span class="glyph" aria-hidden="true">+</span></button></figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="case-section" id="ozon" style="--group-ratio:1;--group-columns:1">
+          <h2>PS5 DualSense</h2>
+          <p class="group-description">An Ozon product listing with an infographic about the DualSense controller.</p>
+          <div class="case-grid" style="--case-columns:1;--row-ratio:1">
+            <figure class="case-figure" style="--art-ratio:1" data-figure-role="original">
+              <a class="media-link" href="#case/graphic-design/product-cards/ozon" aria-label="Enlarge image: Ozon product listing · DualSense">
+                <img alt="Ozon product listing · DualSense" width="1536" height="1536" loading="lazy" decoding="async" data-asset="ozon-dualsense.jpg">
+              </a>
+              <figcaption><div class="figure-caption-copy"><span>Ozon product listing · DualSense</span></div><button class="image-enlarge" type="button" data-enlarge aria-label="Enlarge image: Ozon product listing · DualSense"><span class="glyph" aria-hidden="true">+</span></button></figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="case-section" id="rtx-5090" style="--group-ratio:0.800130208;--group-columns:1">
+          <h2>GeForce RTX 5090 Founders Edition</h2>
+          <p class="group-description">Graphics card artwork comparing frame rates in 4K with ray tracing, based on testing by Tom’s Hardware.</p>
+          <div class="case-grid" style="--case-columns:1;--row-ratio:0.800130208">
+            <figure class="case-figure" style="--art-ratio:0.800130208" data-figure-role="original">
+              <a class="media-link" href="#case/graphic-design/product-cards/rtx-5090" aria-label="Enlarge image: GeForce RTX 5090 Founders Edition">
+                <img alt="GeForce RTX 5090 product card with a frame-rate comparison against RTX 5080" width="1229" height="1536" loading="lazy" decoding="async" data-asset="rtx-5090-product-card.jpg">
+              </a>
+              <figcaption><div class="figure-caption-copy"><span>GeForce RTX 5090 · product card</span></div><button class="image-enlarge" type="button" data-enlarge aria-label="Enlarge image: GeForce RTX 5090 Founders Edition"><span class="glyph" aria-hidden="true">+</span></button></figcaption>
+            </figure>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</template>
 <template data-case="hanami" data-title="Hanami — Sergey Belik"><main class="case shell" data-project="hanami">
     <div class="case-toolbar"><a class="case-back text-action" href="#work/hanami"><span class="glyph chevron chevron--left" aria-hidden="true"></span> All work</a>
     <nav class="case-pagination case-pagination--compact" aria-label="Project navigation"><a href="#case/sailor-moon" class="case-neighbor case-neighbor--left" aria-label="Previous project: Sailor Moon"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span>Previous</span></a><a href="#case/other-illustrations" class="case-neighbor case-neighbor--right" aria-label="Next project: Other Illustrations"><span>Next</span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></div><div class="case-intro"><header class="case-title">
@@ -2588,9 +2592,21 @@ J’PAN kept the two-sided storytelling format for later menus.</p>
   }
 
   function route() {
-    const [section, name, anchor] = location.hash.slice(1).split('/');
-    if (section === 'case' && templates.has(name)) return { project: name, anchor };
+    const [section, name, anchor, subsectionAnchor] = location.hash.slice(1).split('/');
+    if (section === 'case' && templates.has(name)) {
+      const subsection = name + '/' + anchor;
+      if (templates.has(subsection)) return { project: subsection, anchor: subsectionAnchor };
+      if (name === 'graphic-design' && ['khans-favor', 'ozon', 'rtx-5090'].includes(anchor)) {
+        return { project: 'graphic-design/product-cards', anchor };
+      }
+      return { project: name, anchor };
+    }
     return { project: null, anchor: section, galleryItem: section === 'work' && templates.has(name) ? name : null };
+  }
+
+  function galleryProject(project) {
+    const name = project.split('/')[0];
+    return projects.find(item => item.dataset.projectId === name);
   }
 
   function assetURL(key) {
@@ -2626,7 +2642,7 @@ J’PAN kept the two-sided storytelling format for later menus.</p>
     if (switched) {
       if (currentCase === null) {
         galleryPosition = scrollY;
-        gallerySource = next.project;
+        gallerySource = galleryProject(next.project)?.dataset.projectId ?? null;
       }
       if (next.project) {
         renderCase(next.project);
@@ -2672,7 +2688,8 @@ J’PAN kept the two-sided storytelling format for later menus.</p>
   function transitionCover(project, selected) {
     const targetAssets = new Set([...templates.get(project).content.querySelectorAll('img[data-asset]')]
       .map(image => image.dataset.asset));
-    const galleryItem = projects.find(item => item.dataset.projectId === project);
+    const galleryItem = galleryProject(project);
+    if (!galleryItem) return;
     const candidates = selected ? [selected] : [...galleryItem.querySelectorAll('img[data-source]')];
     return candidates.find(image => {
       const rect = image.getBoundingClientRect();
@@ -2785,8 +2802,8 @@ J’PAN kept the two-sided storytelling format for later menus.</p>
     }
 
     const galleryReturn = !next.anchor || next.anchor === 'work';
-    const project = projects.find(item => item.dataset.projectId === currentCase);
-    const covers = [...project.querySelectorAll('img[data-source]')];
+    const project = galleryProject(currentCase);
+    const covers = project ? [...project.querySelectorAll('img[data-source]')] : [];
     const preferred = covers.some(image => image.dataset.source === galleryAsset) ? galleryAsset : null;
     const images = viewer.open
       ? [stage.querySelector('img')]
