@@ -1361,7 +1361,8 @@ html:has(.viewer[open]) { overflow: hidden; }
     border-bottom: 0;
   }
   [data-theme="showcase"] .menu-pair { grid-template-columns: minmax(0, 1fr); }
-  [data-theme="showcase"] .menu-pair .plate + .plate { display: block; margin-top: 0; }
+  [data-theme="showcase"] #work-seasonal-menus .menu-pair .plate + .plate,
+  [data-theme="showcase"] #work-seasonal-menus .menu-pair .plate-name { display: none; }
   [data-theme="showcase"] .archive-title { font-size: 16px; }
   [data-theme="showcase"] .archive-row { align-items: start; }
   [data-theme="showcase"] .case-grid { --tiles-per-row: 2; --tile-gap: 12px; }
