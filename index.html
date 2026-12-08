@@ -1056,9 +1056,8 @@ html:has(.viewer[open]) { overflow: hidden; }
   object-fit: contain;
 }
 [data-theme="showcase"] .case .case-artwork h2 { margin-bottom: 16px; }
-.case-evidence + .case-artwork { margin-block-start: var(--case-group-gap, var(--space)); }
 @media (min-width: 861px) {
-  [data-theme="showcase"] .case[data-project="graphic-design"] .case-artwork[data-image-group] {
+  [data-theme="showcase"] .case[data-project="graphic-design"] .case-artwork {
     --spaffy-ratio: .8;
     --space-ratio: .711111111;
     --pair-height: min(var(--case-image-height), calc((100% - var(--case-art-gap)) / (var(--spaffy-ratio) + var(--space-ratio))));
@@ -1068,7 +1067,7 @@ html:has(.viewer[open]) { overflow: hidden; }
       var(--case-art-gap)
       calc(var(--pair-height) * var(--space-ratio)) minmax(0, 1fr);
   }
-  [data-theme="showcase"] .case[data-project="graphic-design"] .case-artwork[data-image-group] > .case-section {
+  [data-theme="showcase"] .case[data-project="graphic-design"] .case-artwork > .case-section {
     grid-column: 1 / -1;
   }
   /* Share the artwork, heading, and description rows across both works. */
@@ -1924,7 +1923,7 @@ SOFTWARE.
     </header>
     <dl class="case-facts"><div><dt>Проект</dt><dd>Khan’s Favor, Spaffy, личный проект, J’PAN, Влаваше</dd></div><div><dt>Моя работа</dt><dd>Вёрстка и типографика</dd></div><div><dt>Носитель</dt><dd>Печатные и цифровые макеты</dd></div></dl>
     </div><nav class="related-links" aria-label="Связанные работы"><a class="text-action" href="#case/seasonal-menus">Иллюстрации для обложек меню </a></nav>
-    <nav class="section-links" aria-label="Разделы проекта"><a href="#case/graphic-design/spaffy">Spaffy</a><a href="#case/graphic-design/space-poster">SPACE</a><a href="#case/graphic-design/menu-layout">J’PAN</a><a href="#case/graphic-design/vlavashe">Влаваше</a><a href="#case/graphic-design/publications">Публикации</a><a href="#case/graphic-design/product-cards">Карточки товаров</a></nav>
+    <nav class="section-links" aria-label="Разделы проекта"><a href="#case/graphic-design/spaffy">Spaffy</a><a href="#case/graphic-design/space-poster">SPACE</a><a href="#case/graphic-design/menu-layout">J’PAN</a><a href="#case/graphic-design/vlavashe">Влаваше</a><a href="#case/graphic-design/product-cards">Карточки товаров</a><a href="#case/graphic-design/publications">Публикации</a></nav>
     <div class="case-content" id="case-content" tabindex="-1"><div class="case-artwork" data-image-group="">
     <section class="case-section" id="spaffy" style="--group-largest-ratio:0.800000000;--group-ratio:0.800000000;--group-columns:1">
     <div class="case-grid" style="--case-columns:1;--row-ratio:0.800000000"><figure class="case-figure" style="--art-ratio:0.800000000" data-figure-role="original">
@@ -1972,8 +1971,7 @@ SOFTWARE.
     </a>
     <figcaption><div class="figure-caption-copy"><span>Буклет А6 · оборот</span></div><button class="image-enlarge" type="button" data-enlarge aria-label="Увеличить: Буклет А6 · оборот"><span class="glyph" aria-hidden="true">+</span></button></figcaption>
   </figure></div>
-  </section></div><section class="case-evidence" id="publications" data-image-group><h2>Публикации</h2><nav class="evidence-links" aria-label="Источники публикаций"><a class="text-action" href="https://t.me/jpan_bistro/5231" target="_blank" rel="noopener noreferrer">Релиз зимнего меню J’PAN </a></nav></section>
-    <div class="case-artwork">
+  </section>
       <article class="case-section project" style="--group-largest-ratio:0.750000000;--group-ratio:0.750000000;--group-columns:1">
         <div class="case-grid" style="--case-columns:1;--row-ratio:0.750000000">
           <figure class="case-figure" style="--art-ratio:0.750000000">
@@ -1985,8 +1983,7 @@ SOFTWARE.
           </figure>
         </div>
       </article>
-    </div>
-    </div>
+    </div><section class="case-evidence" id="publications" data-image-group><h2>Публикации</h2><nav class="evidence-links" aria-label="Источники публикаций"><a class="text-action" href="https://t.me/jpan_bistro/5231" target="_blank" rel="noopener noreferrer">Релиз зимнего меню J’PAN </a></nav></section></div>
 
     <nav class="case-pagination" aria-label="Другие проекты"><a href="#case/world-cuisines" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Кухни мира"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span><small>Предыдущий проект</small><strong>Кухни мира</strong></span></a><a href="#case/stickers" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Стикеры"><span><small>Следующий проект</small><strong>Стикеры</strong></span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></main></template>
 <template data-case="graphic-design/product-cards" data-title="Карточки товаров — Сергей Белик">
