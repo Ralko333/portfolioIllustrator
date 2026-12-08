@@ -397,6 +397,7 @@ html:has(.viewer[open]) { overflow: hidden; }
 }
 .project { min-width: 0; }
 .featured { display: grid; gap: clamp(40px, 6.3vw, 95px); }
+.featured-lower, .featured-pair { display: contents; }
 .work-link { display: block; text-decoration: none; }
 .work-link:has(> .bank-pair) { display: flex; flex-direction: column; }
 .work-link > .bank-pair { order: -1; }
@@ -956,11 +957,12 @@ html:has(.viewer[open]) { overflow: hidden; }
 [data-theme="showcase"] .work .project-caption > div p { display: none; }
 [data-theme="showcase"] .featured {
   --featured-gap: clamp(16px, 2vw, 31px);
+  --featured-row-gap: clamp(24px, 3vw, 46px);
   container-type: inline-size;
   display: grid;
   align-items: start;
   grid-template-columns: minmax(0, 1.414fr) minmax(0, .765fr) minmax(0, .707fr);
-  gap: clamp(24px, 3vw, 46px) var(--featured-gap);
+  gap: var(--featured-row-gap) var(--featured-gap);
 }
 [data-theme="showcase"] .featured-title {
   display: block;
@@ -980,29 +982,26 @@ html:has(.viewer[open]) { overflow: hidden; }
 [data-theme="showcase"] .bank-pair .plate-name, [data-theme="showcase"] .menu-pair .plate-name { font-size: 11px; }
 [data-theme="showcase"] .menu-pair { width: 100%; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 [data-theme="showcase"] .menu-pair .plate + .plate { display: none; }
-[data-theme="showcase"] [data-project-id="interior-panel"] { grid-column: 1 / -1; }
-[data-theme="showcase"] :is(.archive, .case-grid) {
+[data-theme="showcase"] .archive {
+  --tile-gap: clamp(17px, 2vw, 34px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(22px, 3.5vw, 57px) var(--tile-gap);
+}
+[data-theme="showcase"] .archive > h2 { grid-column: 1 / -1; }
+[data-theme="showcase"] .case-grid {
+  --tiles-per-row: 2;
+  --tile-gap: clamp(15px, 3vw, 44px);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   column-gap: var(--tile-gap);
 }
-[data-theme="showcase"] .archive {
-  --tiles-per-row: 3;
-  --tile-gap: clamp(17px, 2vw, 34px);
-  row-gap: clamp(22px, 3.5vw, 57px);
-}
-[data-theme="showcase"] .case-grid {
-  --tiles-per-row: 2;
-  --tile-gap: clamp(15px, 3vw, 44px);
-}
 [data-theme="showcase"] .case-grid--three { --tiles-per-row: 3; }
 [data-theme="showcase"] .case-proofs .case-grid { --tile-gap: clamp(20px, 3vw, 44px); }
-[data-theme="showcase"] .archive > article,
 [data-theme="showcase"] .case-grid > figure {
   flex: 0 0 calc((100% - (var(--tiles-per-row) - 1) * var(--tile-gap)) / var(--tiles-per-row));
 }
-[data-theme="showcase"] .archive > h2,
 [data-theme="showcase"] .case-grid > :is(h3, .case-figure--wide, .case-figure--panorama, figure:only-of-type) {
   flex: 0 0 100%;
 }
@@ -1287,8 +1286,6 @@ html:has(.viewer[open]) { overflow: hidden; }
 }
 @media (max-width: 900px) {
   [data-theme="showcase"] .featured { grid-template-columns: minmax(0, 1.414fr) minmax(0, .765fr); }
-  [data-theme="showcase"] .archive { --tiles-per-row: 2; }
-  [data-theme="showcase"] [data-project-id="interior-panel"] { grid-column: auto; }
 }
 @media (min-width: 708px) {
   [data-theme="showcase"] .featured {
@@ -1316,6 +1313,15 @@ html:has(.viewer[open]) { overflow: hidden; }
   [data-theme="showcase"] .featured .menu-pair { height: var(--featured-height); }
   [data-theme="showcase"] .featured .menu-pair img { height: 100%; object-fit: contain; }
   [data-theme="showcase"] .featured .menu-pair .plate-name { display: none; }
+  [data-theme="showcase"] .featured-pair {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, .711111111fr) minmax(0, 2.181818182fr);
+    align-items: start;
+    gap: var(--featured-gap);
+  }
+  [data-theme="showcase"] .archive > article { inline-size: calc((200% - var(--tile-gap)) / 3); }
+  [data-theme="showcase"] .archive > article:nth-of-type(odd) { justify-self: end; }
 }
 @media (min-width: 708px) and (max-width: 900px) {
   [data-theme="showcase"] .case .case-artwork {
@@ -1323,10 +1329,16 @@ html:has(.viewer[open]) { overflow: hidden; }
     inline-size: 100%;
     margin-inline: 0;
   }
-  [data-theme="showcase"] .featured .menu-pair img {
+  [data-theme="showcase"] .featured-lower {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, .707222222fr) minmax(0, .711111111fr);
+    gap: var(--featured-row-gap) var(--featured-gap);
+  }
+  [data-theme="showcase"] .featured-lower #work-interior-panel { grid-column: 1 / -1; }
+  [data-theme="showcase"] .featured-lower :is(.menu-pair, #work-graphic-design) img {
     max-height: 54vw;
     object-fit: contain;
-    object-position: left;
   }
 }
 @media (max-width: 707px) {
@@ -1804,11 +1816,22 @@ html:has(.viewer[open]) { overflow: hidden; }
       <span class="image-pair bank-pair"><span class="plate"><span class="bank-cover preview-glass-block"><img src="V2/media/19ddaef33527a307a3eb6c1c.png" data-source="sber-night-final.png" width="3600" height="2270" alt="" decoding="async" fetchpriority="high"></span><span class="plate-name">Ночная улица</span></span><span class="plate"><span class="bank-cover preview-glass-block"><img src="V2/media/43e51cb664da4f9b692386ad.png" data-source="sber-sakura-final.png" width="3600" height="2270" alt="" decoding="async" fetchpriority="high"></span><span class="plate-name">Сад с сакурой</span></span></span>
     </a>
   </article>
+<div class="featured-lower">
 <article class="project" id="work-seasonal-menus" data-project-id="seasonal-menus" data-name="Сезонные меню" data-lead="Истории с сиба-ину на лицевой и оборотной стороне меню." data-lang="ru">
     <a class="work-link" href="#case/seasonal-menus" aria-labelledby="caption-seasonal-menus">
       <span class="image-pair menu-pair"><span class="plate"><span class="preview-glass-block menu-preview-surface"><img src="V2/media/7459a795452931520d84aa83.webp" data-source="previews/winter25a_back.webp" width="2546" height="3600" alt="" decoding="async" fetchpriority="high"></span><span class="plate-name">Лицевая сторона</span></span><span class="plate"><span class="preview-glass-block menu-preview-surface"><img src="V2/media/2c9bb0c44682a1d674cdf260.webp" data-source="previews/winter25a_front.webp" width="2546" height="3600" alt="" decoding="async" fetchpriority="high"></span><span class="plate-name">Оборот</span></span></span>
       <div class="project-caption">
         <div><h2 class="project-label" id="caption-seasonal-menus" lang="ru">Сезонные меню</h2><p>Обложки для J’PAN</p><p class="project-brief">Истории с сиба-ину на лицевой и оборотной стороне меню.</p></div>
+        <span class="project-action" aria-hidden="true">К проекту <span class="glyph chevron chevron--right" aria-hidden="true"></span></span>
+      </div>
+    </a>
+  </article>
+<div class="featured-pair">
+<article class="project" id="work-graphic-design" data-project-id="graphic-design" data-name="Графический дизайн" data-lead="Карточки товаров, меню J’PAN, буклет «Влаваше», макет Spaffy и выставочный постер SPACE." data-lang="ru">
+    <a class="work-link" href="#case/graphic-design" aria-labelledby="caption-graphic-design">
+      <span class="plate preview-glass-block"><img src="V2/media/space-always-a-dream.webp?v=f010b52" data-source="space-always-a-dream.webp" width="1024" height="1440" alt="SPACE — ALWAYS A DREAM — концептуальный выставочный постер" decoding="async" loading="lazy"></span>
+      <div class="project-caption">
+        <div><h2 class="project-label" id="caption-graphic-design" lang="ru">Графический дизайн</h2><p>Вёрстка и типографика</p></div>
         <span class="project-action" aria-hidden="true">К проекту <span class="glyph chevron chevron--right" aria-hidden="true"></span></span>
       </div>
     </a>
@@ -1821,20 +1844,16 @@ html:has(.viewer[open]) { overflow: hidden; }
         <span class="project-action" aria-hidden="true">К проекту <span class="glyph chevron chevron--right" aria-hidden="true"></span></span>
       </div>
     </a>
-  </article></div>
+  </article>
+</div>
+</div>
+</div>
       <section class="archive" aria-labelledby="archive-title">
         <h2 id="archive-title" class="section-title">Другие работы</h2>
         <article class="project" id="work-world-cuisines" data-project-id="world-cuisines" data-name="Кухни мира" data-lead="Марки с иллюстрациями дарили гостям на мероприятии J’PAN." data-lang="ru">
     <a class="archive-row" href="#case/world-cuisines" aria-labelledby="caption-world-cuisines">
       <span class="archive-image preview-glass-block"><img src="V2/media/d10b958d8583f9d963188645.webp" data-source="previews/world-cuisines-1.webp" width="1800" height="2400" alt="" decoding="async" loading="lazy"></span>
       <span><strong class="archive-title" id="caption-world-cuisines">Кухни мира</strong><span class="archive-type">Иллюстрации в формате марок</span></span>
-      <span class="glyph chevron chevron--right" aria-hidden="true"></span>
-    </a>
-  </article>
-<article class="project" id="work-graphic-design" data-project-id="graphic-design" data-name="Графический дизайн" data-lead="Карточки товаров, меню J’PAN, буклет «Влаваше», макет Spaffy и выставочный постер SPACE." data-lang="ru">
-    <a class="archive-row" href="#case/graphic-design" aria-labelledby="caption-graphic-design">
-      <span class="archive-image preview-glass-block"><img src="V2/media/space-always-a-dream.webp?v=f010b52" data-source="space-always-a-dream.webp" width="1024" height="1440" alt="SPACE — ALWAYS A DREAM — концептуальный выставочный постер" decoding="async" loading="lazy"></span>
-      <span><strong class="archive-title" id="caption-graphic-design">Графический дизайн</strong><span class="archive-type">Вёрстка и типографика</span></span>
       <span class="glyph chevron chevron--right" aria-hidden="true"></span>
     </a>
   </article>
@@ -1917,7 +1936,7 @@ SOFTWARE.
 </footer>
 <template data-case="graphic-design" data-title="Графический дизайн — Сергей Белик"><main class="case shell" data-project="graphic-design">
     <div class="case-toolbar"><a class="case-back text-action" href="#work/graphic-design"><span class="glyph chevron chevron--left" aria-hidden="true"></span> Все работы</a>
-    <nav class="case-pagination case-pagination--compact" aria-label="Быстрый переход между проектами"><a href="#case/world-cuisines" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Кухни мира"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span>Назад</span></a><a href="#case/stickers" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Стикеры"><span>Далее</span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></div><div class="case-intro"><header class="case-title">
+    <nav class="case-pagination case-pagination--compact" aria-label="Быстрый переход между проектами"><a href="#case/seasonal-menus" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Сезонные меню"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span>Назад</span></a><a href="#case/interior-panel" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Интерьерное панно"><span>Далее</span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></div><div class="case-intro"><header class="case-title">
       <h1>Графический дизайн</h1>
       <p>Карточки товаров Khan’s Favor, DualSense и GeForce RTX 5090, макет для Instagram Spaffy, концептуальный выставочный постер SPACE, вёрстка зимнего меню J’PAN и буклет для «Влаваше».</p>
     </header>
@@ -1985,7 +2004,7 @@ SOFTWARE.
       </article>
     </div><section class="case-evidence" id="publications" data-image-group><h2>Публикации</h2><nav class="evidence-links" aria-label="Источники публикаций"><a class="text-action" href="https://t.me/jpan_bistro/5231" target="_blank" rel="noopener noreferrer">Релиз зимнего меню J’PAN </a></nav></section></div>
 
-    <nav class="case-pagination" aria-label="Другие проекты"><a href="#case/world-cuisines" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Кухни мира"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span><small>Предыдущий проект</small><strong>Кухни мира</strong></span></a><a href="#case/stickers" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Стикеры"><span><small>Следующий проект</small><strong>Стикеры</strong></span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></main></template>
+    <nav class="case-pagination" aria-label="Другие проекты"><a href="#case/seasonal-menus" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Сезонные меню"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span><small>Предыдущий проект</small><strong>Сезонные меню</strong></span></a><a href="#case/interior-panel" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Интерьерное панно"><span><small>Следующий проект</small><strong>Интерьерное панно</strong></span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></main></template>
 <template data-case="graphic-design/product-cards" data-title="Карточки товаров — Сергей Белик">
   <main class="case shell" data-project="product-cards">
     <div class="case-toolbar">
@@ -2088,7 +2107,7 @@ SOFTWARE.
     <nav class="case-pagination" aria-label="Другие проекты"><a href="#case/sberprime" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: J’PAN × СберПрайм"><span><small>Следующий проект</small><strong>J’PAN × СберПрайм</strong></span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></main></template>
 <template data-case="interior-panel" data-title="Интерьерное панно — Сергей Белик"><main class="case shell" data-project="interior-panel">
     <div class="case-toolbar"><a class="case-back text-action" href="#work/interior-panel"><span class="glyph chevron chevron--left" aria-hidden="true"></span> Все работы</a>
-    <nav class="case-pagination case-pagination--compact" aria-label="Быстрый переход между проектами"><a href="#case/seasonal-menus" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Сезонные меню"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span>Назад</span></a><a href="#case/world-cuisines" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Кухни мира"><span>Далее</span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></div><div class="case-intro"><header class="case-title">
+    <nav class="case-pagination case-pagination--compact" aria-label="Быстрый переход между проектами"><a href="#case/graphic-design" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Графический дизайн"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span>Назад</span></a><a href="#case/world-cuisines" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Кухни мира"><span>Далее</span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></div><div class="case-intro"><header class="case-title">
       <h1>Интерьерное панно</h1>
       <p>Иллюстрация для весеннего панно в ресторане J’PAN. По двум референсам заказчика объединил персонажей и окружение в общую композицию, выдержав заданную стилистику.</p>
     </header>
@@ -2110,7 +2129,7 @@ SOFTWARE.
 <a class="media-link" href="#case/interior-panel/publications" aria-label="Открыть: Панно · интерьер"><img data-asset="previews/panel-proof-3.webp" width="720" height="900" loading="lazy" decoding="async" alt="Панно · интерьер"></a>
 <figcaption><div class="figure-caption-copy"><span>Панно · интерьер</span></div><button class="image-enlarge" type="button" data-enlarge aria-label="Открыть: Панно · интерьер"><span class="glyph" aria-hidden="true">+</span></button></figcaption></figure></div></section></div>
 
-    <nav class="case-pagination" aria-label="Другие проекты"><a href="#case/seasonal-menus" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Сезонные меню"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span><small>Предыдущий проект</small><strong>Сезонные меню</strong></span></a><a href="#case/world-cuisines" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Кухни мира"><span><small>Следующий проект</small><strong>Кухни мира</strong></span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></main></template>
+    <nav class="case-pagination" aria-label="Другие проекты"><a href="#case/graphic-design" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Графический дизайн"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span><small>Предыдущий проект</small><strong>Графический дизайн</strong></span></a><a href="#case/world-cuisines" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Кухни мира"><span><small>Следующий проект</small><strong>Кухни мира</strong></span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></main></template>
 <template data-case="sailor-moon" data-title="Сэйлор Мун — Сергей Белик"><main class="case shell" data-project="sailor-moon">
     <div class="case-toolbar"><a class="case-back text-action" href="#work/sailor-moon"><span class="glyph chevron chevron--left" aria-hidden="true"></span> Все работы</a>
     <nav class="case-pagination case-pagination--compact" aria-label="Быстрый переход между проектами"><a href="#case/stickers" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Стикеры"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span>Назад</span></a><a href="#case/other-illustrations" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Другие иллюстрации"><span>Далее</span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></div><div class="case-intro"><header class="case-title">
@@ -2206,7 +2225,7 @@ SOFTWARE.
     <nav class="case-pagination" aria-label="Другие проекты"><a href="#case/imagination-flood" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Imagination Flood"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span><small>Предыдущий проект</small><strong>Imagination Flood</strong></span></a><a href="#case/seasonal-menus" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Сезонные меню"><span><small>Следующий проект</small><strong>Сезонные меню</strong></span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></main></template>
 <template data-case="seasonal-menus" data-title="Сезонные меню — Сергей Белик"><main class="case shell" data-project="seasonal-menus">
     <div class="case-toolbar"><a class="case-back text-action" href="#work/seasonal-menus"><span class="glyph chevron chevron--left" aria-hidden="true"></span> Все работы</a>
-    <nav class="case-pagination case-pagination--compact" aria-label="Быстрый переход между проектами"><a href="#case/sberprime" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: J’PAN × СберПрайм"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span>Назад</span></a><a href="#case/interior-panel" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Интерьерное панно"><span>Далее</span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></div><div class="case-intro"><header class="case-title">
+    <nav class="case-pagination case-pagination--compact" aria-label="Быстрый переход между проектами"><a href="#case/sberprime" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: J’PAN × СберПрайм"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span>Назад</span></a><a href="#case/graphic-design" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Графический дизайн"><span>Далее</span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></div><div class="case-intro"><header class="case-title">
       <h1>Сезонные меню</h1>
       <p>Обложки для сезонных и праздничных меню J’PAN. В основе иллюстраций — истории с маскотом ресторана, сиба-ину.</p>
     </header>
@@ -2334,10 +2353,10 @@ SOFTWARE.
 <a class="media-link" href="#case/seasonal-menus/publications" aria-label="Открыть: Первое меню J’PAN"><img data-asset="previews/autumn-live-1.webp" width="800" height="1280" loading="lazy" decoding="async" alt="Первое меню J’PAN"></a>
 <figcaption><div class="figure-caption-copy"><span>Первое меню J’PAN</span></div><button class="image-enlarge" type="button" data-enlarge aria-label="Открыть: Первое меню J’PAN"><span class="glyph" aria-hidden="true">+</span></button></figcaption></figure></div><nav class="evidence-links" aria-label="Источники публикаций"><a class="text-action" href="https://www.afisha.ru/uploads/menu/5/6/566d4a3b-f27c-4c99-b11a-181e25a225c9.pdf" target="_blank" rel="noopener noreferrer">Winter 2023 · PDF меню </a><a class="text-action" href="https://www.afisha.ru/uploads/menu/f/4/f24cc6dc-7de5-4f35-b9a7-17c300e832ae.pdf" target="_blank" rel="noopener noreferrer">Первое меню J’PAN · PDF меню </a></nav></section></div>
 
-    <nav class="case-pagination" aria-label="Другие проекты"><a href="#case/sberprime" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: J’PAN × СберПрайм"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span><small>Предыдущий проект</small><strong>J’PAN × СберПрайм</strong></span></a><a href="#case/interior-panel" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Интерьерное панно"><span><small>Следующий проект</small><strong>Интерьерное панно</strong></span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></main></template>
+    <nav class="case-pagination" aria-label="Другие проекты"><a href="#case/sberprime" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: J’PAN × СберПрайм"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span><small>Предыдущий проект</small><strong>J’PAN × СберПрайм</strong></span></a><a href="#case/graphic-design" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Графический дизайн"><span><small>Следующий проект</small><strong>Графический дизайн</strong></span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></main></template>
 <template data-case="stickers" data-title="Стикеры — Сергей Белик"><main class="case shell" data-project="stickers">
     <div class="case-toolbar"><a class="case-back text-action" href="#work/stickers"><span class="glyph chevron chevron--left" aria-hidden="true"></span> Все работы</a>
-    <nav class="case-pagination case-pagination--compact" aria-label="Быстрый переход между проектами"><a href="#case/graphic-design" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Графический дизайн"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span>Назад</span></a><a href="#case/sailor-moon" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Сэйлор Мун"><span>Далее</span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></div><div class="case-intro"><header class="case-title">
+    <nav class="case-pagination case-pagination--compact" aria-label="Быстрый переход между проектами"><a href="#case/world-cuisines" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Кухни мира"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span>Назад</span></a><a href="#case/sailor-moon" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Сэйлор Мун"><span>Далее</span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></div><div class="case-intro"><header class="case-title">
       <h1>Стикеры</h1>
       <p>Сезонные наборы для J’PAN — к осени, Хэллоуину и 14 февраля. Стикеры дарили гостям, использовали в промо и включали в подарки к мероприятиям.</p>
     </header>
@@ -2424,10 +2443,10 @@ SOFTWARE.
 <a class="media-link" href="#case/stickers/12" aria-label="Открыть: Хэллоуин · стикер"><img data-asset="previews/halloween-sticker-live.webp" width="711" height="550" loading="lazy" decoding="async" alt="Хэллоуин · стикер"></a>
 <figcaption><div class="figure-caption-copy"><span>Хэллоуин · стикер</span></div><button class="image-enlarge" type="button" data-enlarge aria-label="Открыть: Хэллоуин · стикер"><span class="glyph" aria-hidden="true">+</span></button></figcaption></figure></div></section></div>
 
-    <nav class="case-pagination" aria-label="Другие проекты"><a href="#case/graphic-design" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Графический дизайн"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span><small>Предыдущий проект</small><strong>Графический дизайн</strong></span></a><a href="#case/sailor-moon" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Сэйлор Мун"><span><small>Следующий проект</small><strong>Сэйлор Мун</strong></span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></main></template>
+    <nav class="case-pagination" aria-label="Другие проекты"><a href="#case/world-cuisines" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Кухни мира"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span><small>Предыдущий проект</small><strong>Кухни мира</strong></span></a><a href="#case/sailor-moon" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Сэйлор Мун"><span><small>Следующий проект</small><strong>Сэйлор Мун</strong></span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></main></template>
 <template data-case="world-cuisines" data-title="Кухни мира — Сергей Белик"><main class="case shell" data-project="world-cuisines">
     <div class="case-toolbar"><a class="case-back text-action" href="#work/world-cuisines"><span class="glyph chevron chevron--left" aria-hidden="true"></span> Все работы</a>
-    <nav class="case-pagination case-pagination--compact" aria-label="Быстрый переход между проектами"><a href="#case/interior-panel" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Интерьерное панно"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span>Назад</span></a><a href="#case/graphic-design" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Графический дизайн"><span>Далее</span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></div><div class="case-intro"><header class="case-title">
+    <nav class="case-pagination case-pagination--compact" aria-label="Быстрый переход между проектами"><a href="#case/interior-panel" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Интерьерное панно"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span>Назад</span></a><a href="#case/stickers" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Стикеры"><span>Далее</span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></div><div class="case-intro"><header class="case-title">
       <h1>Кухни мира</h1>
       <p>Серия иллюстраций в формате почтовых марок для ивента J’PAN, посвящённого кухням разных стран. Марки дарили гостям.</p>
     </header>
@@ -2464,7 +2483,7 @@ SOFTWARE.
 <a class="media-link" href="#case/world-cuisines/publications" aria-label="Открыть: Кухни мира · напитки"><img data-asset="previews/world-live-2.webp" width="1024" height="1280" loading="lazy" decoding="async" alt="Кухни мира · напитки"></a>
 <figcaption><div class="figure-caption-copy"><span>Кухни мира · напитки</span></div><button class="image-enlarge" type="button" data-enlarge aria-label="Открыть: Кухни мира · напитки"><span class="glyph" aria-hidden="true">+</span></button></figcaption></figure></div></section></div>
 
-    <nav class="case-pagination" aria-label="Другие проекты"><a href="#case/interior-panel" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Интерьерное панно"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span><small>Предыдущий проект</small><strong>Интерьерное панно</strong></span></a><a href="#case/graphic-design" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Графический дизайн"><span><small>Следующий проект</small><strong>Графический дизайн</strong></span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></main></template>
+    <nav class="case-pagination" aria-label="Другие проекты"><a href="#case/interior-panel" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Интерьерное панно"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span><small>Предыдущий проект</small><strong>Интерьерное панно</strong></span></a><a href="#case/stickers" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Стикеры"><span><small>Следующий проект</small><strong>Стикеры</strong></span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></main></template>
 <template data-case="other-illustrations" data-title="Другие иллюстрации | Сергей Белик"><main class="case shell" data-project="other-illustrations">
     <div class="case-toolbar"><a class="case-back text-action" href="#work/other-illustrations"><span class="glyph chevron chevron--left" aria-hidden="true"></span> Все работы</a>
     <nav class="case-pagination case-pagination--compact" aria-label="Быстрый переход между проектами"><a href="#case/sailor-moon" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Сэйлор Мун"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span>Назад</span></a></nav></div><div class="case-intro case-intro--single"><header class="case-title">
