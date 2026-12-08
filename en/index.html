@@ -1231,6 +1231,8 @@ html:has(.viewer[open]) { overflow: hidden; }
 .showcase-cursor-active button:disabled,
 .showcase-cursor-active .viewer::backdrop { cursor: none; }
 .showcase-cursor-layer {
+  --cursor-ink: rgb(18 55 100 / .9);
+  --cursor-edge: rgb(250 253 255 / .96);
   position: fixed;
   inset: 0;
   z-index: 1000;
@@ -1247,16 +1249,17 @@ html:has(.viewer[open]) { overflow: hidden; }
   left: -19px;
   width: 38px;
   height: 38px;
-  background: rgb(96 130 168 / .54);
   pointer-events: none;
-  will-change: transform;
+  will-change: translate, scale;
   backdrop-filter: blur(.25px);
 }
 .showcase-cursor-layer > .showcase-cursor-ring {
+  background: radial-gradient(circle, var(--cursor-ink) 15px, var(--cursor-edge) 15.5px);
   mask-image: radial-gradient(circle, transparent 11.65px, #000 12.35px 16.65px, transparent 17.35px);
   backdrop-filter: url("#showcase-ring-refraction");
 }
 .showcase-cursor-layer > .showcase-cursor-dot {
+  background: radial-gradient(circle, var(--cursor-ink) 3.3px, var(--cursor-edge) 4px);
   mask-image: radial-gradient(circle, #000 4.9px, transparent 5.6px);
   backdrop-filter: url("#showcase-dot-refraction");
 }
@@ -3064,6 +3067,12 @@ J’PAN kept the two-sided storytelling format for later menus.</p>
   const dot = document.createElement('span');
   dot.className = 'showcase-cursor-dot';
   layer.append(ring, dot);
+  const blinkKeyframes = [
+    { scale: '1 1', easing: 'cubic-bezier(.45, 0, .75, .25)' },
+    { scale: '1 .08', offset: .4, easing: 'cubic-bezier(.16, .75, .35, 1)' },
+    { scale: '1 1' }
+  ];
+  let blinkAnimations = [];
 
   // Both parts use the same coordinates and render in the same frame.
   // The clearance keeps the full dot inside the ring even on sharp movements.
@@ -3083,16 +3092,29 @@ J’PAN kept the two-sided storytelling format for later menus.</p>
   }
 
   function position(part, point) {
-    part.style.transform = `translate3d(${point.x}px, ${point.y}px, 0)`;
+    part.style.translate = `${point.x}px ${point.y}px`;
   }
 
   function paint() {
     position(ring, center);
     position(dot, target);
+    // Scale around the ring's center so the dot stays inside as the eye closes.
+    dot.style.transformOrigin = `center calc(50% + ${center.y - target.y}px)`;
+  }
+
+  function stopBlink() {
+    for (const animation of blinkAnimations) animation.cancel();
+    blinkAnimations = [];
+  }
+
+  function blink() {
+    stopBlink();
+    blinkAnimations = [ring, dot].map(part => part.animate(blinkKeyframes, { duration: 185 }));
   }
 
   function hide() {
     cancelAnimationFrame(frame);
+    stopBlink();
     frame = 0;
     lastFrame = undefined;
     target = undefined;
@@ -3157,8 +3179,12 @@ J’PAN kept the two-sided storytelling format for later menus.</p>
       document.addEventListener(type, pointAt, passive);
     }
     document.addEventListener('pointerdown', event => {
-      if (event.pointerType === 'mouse') pointAt(event);
-      else hide();
+      if (event.pointerType !== 'mouse') {
+        hide();
+        return;
+      }
+      pointAt(event);
+      if (event.isPrimary && event.button === 0 && !layer.hidden && !reducedMotion.matches) blink();
     }, passive);
     document.addEventListener('pointerout', event => {
       if (event.pointerType === 'mouse' && !event.relatedTarget) hide();
