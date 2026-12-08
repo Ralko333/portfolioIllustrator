@@ -598,6 +598,7 @@ html:has(.viewer[open]) { overflow: hidden; }
 .section-links a { display: inline-flex; min-height: 37px; align-items: center; color: var(--link); font-size: 13px; }
 .case-section + .case-section { margin-top: var(--space); padding-top: clamp(16px, 2.3vw, 30px); border-top: 1px solid var(--rule); }
 .case-section h2 { font-size: clamp(25px, 3.5vw, 49px); margin-bottom: 18px; text-wrap: balance; }
+.case-section > .case-grid + h2 { margin-top: clamp(16px, 2vw, 24px); }
 .case-section .case-subtitle { font-size: clamp(18px, 2.1vw, 30px); font-weight: 500; margin: 15px 0 7px; }
 .case-section .group-description { max-width: 66ch; margin-bottom: 22px; color: var(--muted); }
 .case-proofs {
@@ -1069,7 +1070,7 @@ html:has(.viewer[open]) { overflow: hidden; }
   [data-theme="showcase"] .case[data-project="graphic-design"] .case-artwork > .case-section {
     grid-column: 1 / -1;
   }
-  /* Share the heading, description, and artwork rows across both works. */
+  /* Share the artwork, heading, and description rows across both works. */
   [data-theme="showcase"] .case[data-project="graphic-design"] .case-artwork > :is(#spaffy, #space-poster) {
     display: grid;
     grid-row: span 3;
@@ -1931,23 +1932,23 @@ SOFTWARE.
       </div>
     </article>
     <section class="case-section" id="spaffy" style="--group-largest-ratio:0.800000000;--group-ratio:0.800000000;--group-columns:1">
-    <h2>Spaffy</h2>
-    <p class="group-description">Макет для карусели Instagram о завершении темы «Проценты». Формат — 1080 × 1350 px.</p>
     <div class="case-grid" style="--case-columns:1;--row-ratio:0.800000000"><figure class="case-figure" style="--art-ratio:0.800000000" data-figure-role="original">
     <a class="media-link" href="#case/graphic-design/spaffy" aria-label="Увеличить: Слайд для карусели · 1080 × 1350 px">
       <img alt="Слайд для карусели · 1080 × 1350 px" width="1080" height="1350" loading="eager" decoding="async" fetchpriority="high" data-asset="spaffy-instagram.webp">
     </a>
     <figcaption><div class="figure-caption-copy"><span>Слайд для карусели · 1080 × 1350 px</span></div><button class="image-enlarge" type="button" data-enlarge aria-label="Увеличить: Слайд для карусели · 1080 × 1350 px"><span class="glyph" aria-hidden="true">+</span></button></figcaption>
   </figure></div>
+    <h2>Spaffy</h2>
+    <p class="group-description">Макет для карусели Instagram о завершении темы «Проценты». Формат — 1080 × 1350 px.</p>
   </section><section class="case-section" id="space-poster" style="--group-largest-ratio:0.711111111;--group-ratio:0.711111111;--group-columns:1">
-    <h2>SPACE — ALWAYS A DREAM</h2>
-    <p class="group-description">Личный концептуальный проект: постер иммерсивной выставки о космосе. В основу визуальной концепции легли тренды графического дизайна 2026–2027 годов: Expressive Typography, Wonderstruck Aesthetics и Tactile Design, дополненные элементами Orbital Graphics. Цветовое решение построено вокруг Aqua Splash — цвета 2027 года по версии Pantone.</p>
     <div class="case-grid" style="--case-columns:1;--row-ratio:0.711111111"><figure class="case-figure" style="--art-ratio:0.711111111" data-figure-role="original">
     <a class="media-link" href="#case/graphic-design/space-poster" aria-label="Увеличить: SPACE — ALWAYS A DREAM">
       <img alt="SPACE — ALWAYS A DREAM — концептуальный выставочный постер" width="1024" height="1440" loading="lazy" decoding="async" data-asset="space-always-a-dream.webp">
     </a>
     <figcaption><div class="figure-caption-copy"><span>SPACE — ALWAYS A DREAM · выставочный постер</span></div><button class="image-enlarge" type="button" data-enlarge aria-label="Увеличить: SPACE — ALWAYS A DREAM"><span class="glyph" aria-hidden="true">+</span></button></figcaption>
   </figure></div>
+    <h2>SPACE — ALWAYS A DREAM</h2>
+    <p class="group-description">Личный концептуальный проект: постер иммерсивной выставки о космосе. В основу визуальной концепции легли тренды графического дизайна 2026–2027 годов: Expressive Typography, Wonderstruck Aesthetics и Tactile Design, дополненные элементами Orbital Graphics. Цветовое решение построено вокруг Aqua Splash — цвета 2027 года по версии Pantone.</p>
   </section><section class="case-section" id="menu-layout" style="--group-largest-ratio:0.710937500;--group-ratio:1.421875000;--group-columns:2">
     <h2>J’PAN</h2>
     <p class="group-description">Вёрстка внутренних страниц зимнего меню J’PAN 2025 года: разделы с блюдами и напитками.</p>
