@@ -1056,6 +1056,30 @@ html:has(.viewer[open]) { overflow: hidden; }
   object-fit: contain;
 }
 [data-theme="showcase"] .case .case-artwork h2 { margin-bottom: 16px; }
+@media (min-width: 861px) {
+  [data-theme="showcase"] .case[data-project="graphic-design"] .case-artwork {
+    --spaffy-ratio: .8;
+    --space-ratio: .711111111;
+    --pair-height: min(var(--case-image-height), calc((100% - var(--case-art-gap)) / (var(--spaffy-ratio) + var(--space-ratio))));
+    display: grid;
+    grid-template-columns:
+      minmax(0, 1fr) calc(var(--pair-height) * var(--spaffy-ratio))
+      var(--case-art-gap)
+      calc(var(--pair-height) * var(--space-ratio)) minmax(0, 1fr);
+  }
+  [data-theme="showcase"] .case[data-project="graphic-design"] .case-artwork > .case-section {
+    grid-column: 1 / -1;
+  }
+  /* Share the heading, description, and artwork rows across both works. */
+  [data-theme="showcase"] .case[data-project="graphic-design"] .case-artwork > :is(#spaffy, #space-poster) {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    align-items: start;
+  }
+  [data-theme="showcase"] .case[data-project="graphic-design"] .case-artwork > #spaffy { grid-column: 2; }
+  [data-theme="showcase"] .case[data-project="graphic-design"] .case-artwork > #space-poster { grid-column: 4; }
+}
 [data-theme="showcase"] .archive-row {
   grid-template-columns: minmax(0,1fr) auto;
   gap: 14px 8px;
