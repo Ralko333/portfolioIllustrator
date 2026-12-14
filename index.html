@@ -1056,7 +1056,7 @@ html:has(.viewer[open]) { overflow: hidden; }
 }
 [data-theme="showcase"] .case .case-artwork h2 { margin-bottom: 16px; }
 @media (min-width: 861px) {
-  [data-theme="showcase"] .case[data-project="graphic-design"] .case-artwork {
+  [data-theme="showcase"] .case[data-project="graphic-design"] .case-artwork:has(> #space-poster) {
     --spaffy-ratio: .8;
     --space-ratio: .711111111;
     --pair-height: min(var(--case-image-height), calc((100% - var(--case-art-gap)) / (var(--spaffy-ratio) + var(--space-ratio))));
@@ -1066,18 +1066,18 @@ html:has(.viewer[open]) { overflow: hidden; }
       var(--case-art-gap)
       calc(var(--pair-height) * var(--space-ratio)) minmax(0, 1fr);
   }
-  [data-theme="showcase"] .case[data-project="graphic-design"] .case-artwork > .case-section {
+  [data-theme="showcase"] .case[data-project="graphic-design"] .case-artwork:has(> #space-poster) > .case-section {
     grid-column: 1 / -1;
   }
   /* Share the heading, artwork, and description rows across both works. */
-  [data-theme="showcase"] .case[data-project="graphic-design"] .case-artwork > :is(#spaffy, #space-poster) {
+  [data-theme="showcase"] .case[data-project="graphic-design"] .case-artwork:has(> #space-poster) > :is(#spaffy, #space-poster) {
     display: grid;
     grid-row: span 3;
     grid-template-rows: subgrid;
     align-items: start;
   }
-  [data-theme="showcase"] .case[data-project="graphic-design"] .case-artwork > #spaffy { grid-column: 2; }
-  [data-theme="showcase"] .case[data-project="graphic-design"] .case-artwork > #space-poster {
+  [data-theme="showcase"] .case[data-project="graphic-design"] .case-artwork:has(> #space-poster) > #spaffy { grid-column: 2; }
+  [data-theme="showcase"] .case[data-project="graphic-design"] .case-artwork:has(> #space-poster) > #space-poster {
     grid-column: 4;
     margin-block-start: 0;
     padding-block-start: 0;
@@ -1319,7 +1319,7 @@ html:has(.viewer[open]) { overflow: hidden; }
   [data-theme="showcase"] .featured-pair {
     display: grid;
     grid-column: 1 / -1;
-    grid-template-columns: minmax(0, .711111111fr) minmax(0, 2.181818182fr);
+    grid-template-columns: minmax(0, .8fr) minmax(0, 2.181818182fr);
     align-items: start;
     gap: var(--featured-gap);
   }
@@ -1335,7 +1335,7 @@ html:has(.viewer[open]) { overflow: hidden; }
   [data-theme="showcase"] .featured-lower {
     display: grid;
     grid-column: 1 / -1;
-    grid-template-columns: minmax(0, .707222222fr) minmax(0, .711111111fr);
+    grid-template-columns: minmax(0, .707222222fr) minmax(0, .8fr);
     gap: var(--featured-row-gap) var(--featured-gap);
   }
   [data-theme="showcase"] .featured-lower #work-interior-panel { grid-column: 1 / -1; }
@@ -1831,9 +1831,9 @@ html:has(.viewer[open]) { overflow: hidden; }
     </a>
   </article>
 <div class="featured-pair">
-<article class="project" id="work-graphic-design" data-project-id="graphic-design" data-name="Графический дизайн" data-lead="Карточки товаров, меню J’PAN, буклет «Влаваше», макет Spaffy и выставочный постер SPACE." data-lang="ru">
+<article class="project" id="work-graphic-design" data-project-id="graphic-design" data-name="Графический дизайн" data-lead="Карточки товаров, меню J’PAN, буклет «Влаваше» и макет Spaffy." data-lang="ru">
     <a class="work-link" href="#case/graphic-design" aria-labelledby="caption-graphic-design">
-      <span class="plate preview-glass-block"><img src="V2/media/space-always-a-dream.webp?v=f010b52" data-source="space-always-a-dream.webp" width="1024" height="1440" alt="SPACE — ALWAYS A DREAM — концептуальный выставочный постер" decoding="async" loading="lazy"></span>
+      <span class="plate preview-glass-block"><img src="V2/media/spaffy-bab78a0704a8051d79b3.webp" data-source="spaffy-instagram.webp" width="1080" height="1350" alt="Spaffy — слайд для карусели в Instagram" decoding="async" loading="lazy"></span>
       <div class="project-caption">
         <div><h2 class="project-label" id="caption-graphic-design" lang="ru">Графический дизайн</h2><p>Вёрстка и типографика</p></div>
         <span class="project-action" aria-hidden="true">К проекту <span class="glyph chevron chevron--right" aria-hidden="true"></span></span>
@@ -1942,9 +1942,9 @@ SOFTWARE.
     <div class="case-toolbar"><a class="case-back text-action" href="#work/graphic-design"><span class="glyph chevron chevron--left" aria-hidden="true"></span> Все работы</a>
     <nav class="case-pagination case-pagination--compact" aria-label="Быстрый переход между проектами"><a href="#case/seasonal-menus" class="case-neighbor case-neighbor--left" aria-label="Предыдущий проект: Сезонные меню"><span class="glyph chevron chevron--left" aria-hidden="true"></span><span>Назад</span></a><a href="#case/interior-panel" class="case-neighbor case-neighbor--right" aria-label="Следующий проект: Интерьерное панно"><span>Далее</span><span class="glyph chevron chevron--right" aria-hidden="true"></span></a></nav></div><div class="case-intro"><header class="case-title">
       <h1>Графический дизайн</h1>
-      <p>Карточки товаров Khan’s Favor, DualSense и GeForce RTX 5090, макет для Instagram Spaffy, концептуальный выставочный постер SPACE, вёрстка зимнего меню J’PAN и буклет для «Влаваше».</p>
+      <p>Карточки товаров DualSense и GeForce RTX 5090, макет для Instagram Spaffy, вёрстка зимнего меню J’PAN и буклет для «Влаваше».</p>
     </header>
-    <dl class="case-facts"><div><dt>Проект</dt><dd>Khan’s Favor, Spaffy, личный проект, J’PAN, Влаваше</dd></div><div><dt>Моя работа</dt><dd>Вёрстка и типографика</dd></div><div><dt>Носитель</dt><dd>Печатные и цифровые макеты</dd></div></dl>
+    <dl class="case-facts"><div><dt>Проект</dt><dd>DualSense, GeForce RTX 5090, Spaffy, J’PAN, Влаваше</dd></div><div><dt>Моя работа</dt><dd>Вёрстка и типографика</dd></div><div><dt>Носитель</dt><dd>Печатные и цифровые макеты</dd></div></dl>
     </div><nav class="related-links" aria-label="Связанные работы"><a class="text-action" href="#case/seasonal-menus">Иллюстрации для обложек меню </a></nav>
     <nav class="section-links" aria-label="Разделы проекта"><a href="#case/graphic-design/spaffy">Spaffy</a><a href="#case/graphic-design/space-poster">SPACE</a><a href="#case/graphic-design/menu-layout">J’PAN</a><a href="#case/graphic-design/vlavashe">Влаваше</a><a href="#case/graphic-design/product-cards">Карточки товаров</a><a href="#case/graphic-design/publications">Публикации</a></nav>
     <div class="case-content" id="case-content" tabindex="-1"><div class="case-artwork" data-image-group="">
@@ -1957,7 +1957,7 @@ SOFTWARE.
     <figcaption><div class="figure-caption-copy"><span>Слайд для карусели · 1080 × 1350 px</span></div><button class="image-enlarge" type="button" data-enlarge aria-label="Увеличить: Слайд для карусели · 1080 × 1350 px"><span class="glyph" aria-hidden="true">+</span></button></figcaption>
   </figure></div>
     <p class="group-description">Макет для карусели Instagram о завершении темы «Проценты». Формат — 1080 × 1350 px.</p>
-  </section><section class="case-section" id="space-poster" style="--group-largest-ratio:0.711111111;--group-ratio:0.711111111;--group-columns:1">
+  </section><section class="case-section" id="space-poster" data-paused style="--group-largest-ratio:0.711111111;--group-ratio:0.711111111;--group-columns:1">
     <h2>SPACE — ALWAYS A DREAM</h2>
     <div class="case-grid" style="--case-columns:1;--row-ratio:0.711111111"><figure class="case-figure" style="--art-ratio:0.711111111" data-figure-role="original">
     <a class="media-link" href="#case/graphic-design/space-poster" aria-label="Увеличить: SPACE — ALWAYS A DREAM">
@@ -1995,12 +1995,12 @@ SOFTWARE.
     <figcaption><div class="figure-caption-copy"><span>Буклет А6 · оборот</span></div><button class="image-enlarge" type="button" data-enlarge aria-label="Увеличить: Буклет А6 · оборот"><span class="glyph" aria-hidden="true">+</span></button></figcaption>
   </figure></div>
   </section>
-      <article class="case-section project" style="--group-largest-ratio:0.750000000;--group-ratio:0.750000000;--group-columns:1">
-        <div class="case-grid" style="--case-columns:1;--row-ratio:0.750000000">
-          <figure class="case-figure" style="--art-ratio:0.750000000">
+      <article class="case-section project" style="--group-largest-ratio:1;--group-ratio:1;--group-columns:1">
+        <div class="case-grid" style="--case-columns:1;--row-ratio:1">
+          <figure class="case-figure" style="--art-ratio:1">
             <a class="archive-row archive-row--case-cover" href="#case/graphic-design/product-cards" aria-labelledby="caption-product-cards">
-              <img alt="" width="1056" height="1408" decoding="async" loading="lazy" data-asset="khans-favor.png">
-              <span><strong class="archive-title" id="caption-product-cards">Карточки товаров</strong><span class="archive-type">Khan’s Favor, DualSense, GeForce RTX 5090</span></span>
+              <img alt="" width="1536" height="1536" decoding="async" loading="lazy" data-asset="ozon-dualsense.jpg">
+              <span><strong class="archive-title" id="caption-product-cards">Карточки товаров</strong><span class="archive-type">DualSense, GeForce RTX 5090</span></span>
               <span class="glyph chevron chevron--right" aria-hidden="true"></span>
             </a>
           </figure>
@@ -2024,7 +2024,7 @@ SOFTWARE.
     </nav>
     <div class="case-content" id="case-content" tabindex="-1">
       <div class="case-artwork" data-image-group>
-        <section class="case-section" id="khans-favor" style="--group-ratio:0.750000000;--group-columns:1">
+        <section class="case-section" id="khans-favor" data-paused style="--group-ratio:0.750000000;--group-columns:1">
           <h2>Khan’s Favor</h2>
           <p class="group-description">Рекламный макет парфюма Khan’s Favor: композиция, типографика и визуальная презентация продукта. <a class="text-action" href="https://www.figma.com/design/Sy3Ta66f48FFozmAExcprL/Untitled?node-id=5-2&amp;t=UlSWMPc4zZvWQHIH-1" target="_blank" rel="noopener noreferrer">Смотреть макет в Figma</a>.</p>
           <div class="case-grid" style="--case-columns:1;--row-ratio:0.750000000">
@@ -2042,7 +2042,7 @@ SOFTWARE.
           <div class="case-grid" style="--case-columns:1;--row-ratio:1">
             <figure class="case-figure" style="--art-ratio:1" data-figure-role="original">
               <a class="media-link" href="#case/graphic-design/product-cards/ozon" aria-label="Увеличить: Карточка товара для Ozon · DualSense">
-                <img alt="Карточка товара для Ozon · DualSense" width="1536" height="1536" loading="lazy" decoding="async" data-asset="ozon-dualsense.jpg">
+                <img alt="Карточка товара для Ozon · DualSense" width="1536" height="1536" loading="eager" decoding="async" fetchpriority="high" data-asset="ozon-dualsense.jpg">
               </a>
               <figcaption><div class="figure-caption-copy"><span>Карточка товара для Ozon · DualSense</span></div><button class="image-enlarge" type="button" data-enlarge aria-label="Увеличить: Карточка товара для Ozon · DualSense"><span class="glyph" aria-hidden="true">+</span></button></figcaption>
             </figure>
@@ -2592,6 +2592,13 @@ SOFTWARE.
   const home = container.firstElementChild;
   const homepageTitle = document.title;
   const templates = new Map([...document.querySelectorAll('template[data-case]')].map(template => [template.dataset.case, template]));
+  // Remove data-paused from a section to restore it and its navigation link.
+  for (const [name, { content }] of templates) {
+    for (const section of content.querySelectorAll('.case-section[data-paused]')) {
+      content.querySelector(`.section-links a[href="#case/${name}/${section.id}"]`)?.remove();
+      section.remove();
+    }
+  }
   const homeAssets = new Map([...home.querySelectorAll('img[data-source]')].map(image => [image.dataset.source, image.src]));
   const caseAssets = JSON.parse(document.querySelector('#case-assets').textContent);
   const footerTop = document.querySelector('[data-page-top]');
